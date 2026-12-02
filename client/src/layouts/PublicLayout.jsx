@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Wrench } from 'lucide-react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import FloatingActionButtons from '../components/common/FloatingActionButtons';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
 import { useSettings } from '../context/SettingsContext';
@@ -80,6 +81,7 @@ export default function PublicLayout({ children }) {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <FloatingActionButtons />
     </div>
   );
 }

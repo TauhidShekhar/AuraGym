@@ -552,6 +552,52 @@ export const websiteSettingsUpdateSchema = z.object({
       bookingWindowDays: z.coerce.number().int().min(1).max(180).optional(),
     })
     .optional(),
+  floatingActions: z
+    .object({
+      enabled: z.boolean().optional(),
+      showOnPublic: z.boolean().optional(),
+      desktopVisible: z.boolean().optional(),
+      mobileVisible: z.boolean().optional(),
+      scrollThreshold: z.coerce.number().int().min(50).max(2000).optional(),
+      backToTopEnabled: z.boolean().optional(),
+      backToTopStyle: z.enum(['dark', 'accent', 'glass']).optional(),
+      whatsappEnabled: z.boolean().optional(),
+      whatsappNumber: z
+        .string()
+        .trim()
+        .max(40)
+        .refine(
+          (val) => {
+            if (!val) return true;
+            if (!/^[+\d\s().-]+$/.test(val)) return false;
+            const digits = val.replace(/\D/g, '');
+            return digits.length >= 8 && digits.length <= 15;
+          },
+          { message: 'WhatsApp number must contain 8 to 15 digits (e.g. +91 98000 00000).' }
+        )
+        .optional(),
+      whatsappMessage: z.string().trim().max(500).optional(),
+      callEnabled: z.boolean().optional(),
+      callNumber: z
+        .string()
+        .trim()
+        .max(40)
+        .refine(
+          (val) => {
+            if (!val) return true;
+            if (!/^[+\d\s().-]+$/.test(val)) return false;
+            const digits = val.replace(/\D/g, '');
+            return digits.length >= 8 && digits.length <= 15;
+          },
+          { message: 'Phone number must contain 8 to 15 digits (e.g. +91 98000 00000).' }
+        )
+        .optional(),
+      position: z.enum(['right', 'left']).optional(),
+      bottomOffset: z.coerce.number().int().min(8).max(120).optional(),
+      buttonSize: z.coerce.number().int().min(40).max(64).optional(),
+      buttonGap: z.coerce.number().int().min(6).max(28).optional(),
+    })
+    .optional(),
 });
 
 export const createOrderSchema = z

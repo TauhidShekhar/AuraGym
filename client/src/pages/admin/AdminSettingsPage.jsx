@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CreditCard, Lock, Mail, Save, Settings } from 'lucide-react';
+import { CreditCard, Lock, Mail, MousePointerClick, RotateCcw, Save, Settings } from 'lucide-react';
 import AdminDashboardLayout from '../../layouts/AdminDashboardLayout';
 import SeoHead from '../../components/layout/SeoHead';
 import PageHeader from '../../components/layout/PageHeader';
@@ -10,8 +10,10 @@ import Button from '../../components/common/Button';
 import Alert from '../../components/common/Alert';
 import Skeleton from '../../components/common/Skeleton';
 import ErrorState from '../../components/common/ErrorState';
+import FloatingActionButtons from '../../components/common/FloatingActionButtons';
 import FormField from '../../components/forms/FormField';
 import Input from '../../components/forms/Input';
+import Select from '../../components/forms/Select';
 import Textarea from '../../components/forms/Textarea';
 import Checkbox from '../../components/forms/Checkbox';
 import { adminService } from '../../services/adminService';
@@ -19,6 +21,12 @@ import { useAsyncData } from '../../hooks/useAsyncData';
 import { broadcastLiveContentUpdate, useSettings } from '../../context/SettingsContext';
 import { useToast } from '../../context/ToastContext';
 import { SITE_SETTINGS_PLACEHOLDER } from '../../data/publicData';
+import {
+  DEFAULT_FLOATING_ACTIONS,
+  buildTelUrl,
+  buildWhatsAppUrl,
+  validatePhoneNumberInput,
+} from '../../utils/contactLinks';
 
 export default function AdminSettingsPage() {
   const settingsQuery = useAsyncData(adminService.getSettings, null);
@@ -34,6 +42,7 @@ export default function AdminSettingsPage() {
 
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [floatingErrors, setFloatingErrors] = useState({});
   const [formState, setFormState] = useState({
     gymName: SITE_SETTINGS_PLACEHOLDER.gymName,
     phone: SITE_SETTINGS_PLACEHOLDER.phone,
@@ -55,6 +64,7 @@ export default function AdminSettingsPage() {
     emailVerificationRequired: false,
     allowSelfRegistration: true,
     sessionTimeoutLabel: '24h',
+    floatingActions: { ...DEFAULT_FLOATING_ACTIONS },
   });
 
   useEffect(() => {
@@ -81,14 +91,63 @@ export default function AdminSettingsPage() {
         emailVerificationRequired: Boolean(d.securitySettings?.emailVerificationRequired),
         allowSelfRegistration: d.securitySettings?.allowSelfRegistration !== false,
         sessionTimeoutLabel: d.securitySettings?.sessionTimeoutLabel || '24h',
+        floatingActions: {
+          ...DEFAULT_FLOATING_ACTIONS,
+          ...(d.floatingActions || {}),
+        },
       });
     }
   }, [settingsQuery.data]);
 
+  const updateFloatingField = (key, value) => {
+    setFormState((prev) => ({
+      ...prev,
+      floatingActions: {
+        ...prev.floatingActions,
+        [key]: value,
+      },
+    }));
+    if (floatingErrors[key]) {
+      setFloatingErrors((prev) => ({ ...prev, [key]: undefined }));
+    }
+  };
+
+  const handleResetFloatingDefaults = () => {
+    setFormState((prev) => ({
+      ...prev,
+      floatingActions: { ...DEFAULT_FLOATING_ACTIONS },
+    }));
+    setFloatingErrors({});
+    showToast({
+      title: 'Floating actions reset',
+      message: 'Defaults restored in editor. Click Save All Settings to publish.',
+      variant: 'info',
+    });
+  };
+
   const handleSave = async (e) => {
     e.preventDefault();
-    setSaving(true);
     setNotice(null);
+
+    const fa = formState.floatingActions || DEFAULT_FLOATING_ACTIONS;
+    const nextFloatingErrors = {};
+    const waCheck = validatePhoneNumberInput(fa.whatsappNumber);
+    if (!waCheck.valid) nextFloatingErrors.whatsappNumber = waCheck.error;
+    const callCheck = validatePhoneNumberInput(fa.callNumber);
+    if (!callCheck.valid) nextFloatingErrors.callNumber = callCheck.error;
+
+    if (Object.keys(nextFloatingErrors).length > 0) {
+      setFloatingErrors(nextFloatingErrors);
+      setNotice({
+        variant: 'error',
+        title: 'Invalid Phone Format',
+        message: 'Please fix the highlighted WhatsApp or Call phone number format before saving.',
+      });
+      return;
+    }
+
+    setFloatingErrors({});
+    setSaving(true);
 
     const payload = {
       gymName: formState.gymName.trim(),
@@ -118,6 +177,24 @@ export default function AdminSettingsPage() {
         emailVerificationRequired: Boolean(formState.emailVerificationRequired),
         allowSelfRegistration: Boolean(formState.allowSelfRegistration),
         sessionTimeoutLabel: formState.sessionTimeoutLabel.trim() || '24h',
+      },
+      floatingActions: {
+        enabled: Boolean(fa.enabled),
+        showOnPublic: Boolean(fa.showOnPublic),
+        desktopVisible: Boolean(fa.desktopVisible),
+        mobileVisible: Boolean(fa.mobileVisible),
+        scrollThreshold: Math.min(2000, Math.max(50, Number(fa.scrollThreshold) || 300)),
+        backToTopEnabled: Boolean(fa.backToTopEnabled),
+        backToTopStyle: fa.backToTopStyle || 'dark',
+        whatsappEnabled: Boolean(fa.whatsappEnabled),
+        whatsappNumber: String(fa.whatsappNumber || '').trim(),
+        whatsappMessage: String(fa.whatsappMessage || '').trim(),
+        callEnabled: Boolean(fa.callEnabled),
+        callNumber: String(fa.callNumber || '').trim(),
+        position: fa.position === 'left' ? 'left' : 'right',
+        bottomOffset: Math.min(120, Math.max(8, Number(fa.bottomOffset) || 20)),
+        buttonSize: Math.min(64, Math.max(44, Number(fa.buttonSize) || 48)),
+        buttonGap: Math.min(28, Math.max(6, Number(fa.buttonGap) || 12)),
       },
     };
 
@@ -384,6 +461,280 @@ export default function AdminSettingsPage() {
                 </div>
               </Card>
             </div>
+
+            <Card padding="lg" className="space-y-6" data-testid="admin-floating-actions-card">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border-divider">
+                <div className="flex items-center gap-2.5">
+                  <MousePointerClick className="h-5 w-5 text-accent" />
+                  <div>
+                    <h2 className="font-display text-headline-sm text-text-primary">
+                      Floating Action Buttons
+                    </h2>
+                    <p className="text-caption text-text-secondary">
+                      Control public Back to Top, WhatsApp Chat, and Call Now floating shortcuts.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant={formState.floatingActions.enabled ? 'success' : 'danger'}>
+                    {formState.floatingActions.enabled ? 'Widget Active' : 'Widget Disabled'}
+                  </Badge>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    id="fab-reset-btn"
+                    onClick={handleResetFloatingDefaults}
+                    leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+                  >
+                    Reset to Defaults
+                  </Button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                <div className="xl:col-span-2 space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-border-subtle bg-canvas/50 p-4">
+                    <Checkbox
+                      id="fab-enabled"
+                      label="Enable Floating Action System"
+                      description="Master switch for all three floating buttons."
+                      checked={formState.floatingActions.enabled}
+                      onChange={(e) => updateFloatingField('enabled', e.target.checked)}
+                    />
+                    <Checkbox
+                      id="fab-public"
+                      label="Show on Public Website"
+                      description="Visible only on public pages (hidden in auth & dashboards)."
+                      checked={formState.floatingActions.showOnPublic}
+                      onChange={(e) => updateFloatingField('showOnPublic', e.target.checked)}
+                    />
+                    <Checkbox
+                      id="fab-desktop"
+                      label="Show on Desktop & Tablet"
+                      checked={formState.floatingActions.desktopVisible}
+                      onChange={(e) => updateFloatingField('desktopVisible', e.target.checked)}
+                    />
+                    <Checkbox
+                      id="fab-mobile"
+                      label="Show on Mobile Devices"
+                      checked={formState.floatingActions.mobileVisible}
+                      onChange={(e) => updateFloatingField('mobileVisible', e.target.checked)}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 rounded-xl border border-border-subtle bg-canvas/50 p-4">
+                    <div className="md:col-span-3">
+                      <Checkbox
+                        id="fab-btt-enabled"
+                        label="Enable Back to Top Button"
+                        description="Smoothly scrolls back to the top once visitor passes the threshold."
+                        checked={formState.floatingActions.backToTopEnabled}
+                        onChange={(e) => updateFloatingField('backToTopEnabled', e.target.checked)}
+                      />
+                    </div>
+                    <FormField label="Scroll Threshold (px)" htmlFor="fab-threshold">
+                      <Input
+                        id="fab-threshold"
+                        type="number"
+                        min={50}
+                        max={2000}
+                        value={formState.floatingActions.scrollThreshold}
+                        onChange={(e) => updateFloatingField('scrollThreshold', e.target.value)}
+                      />
+                    </FormField>
+                    <FormField label="Back to Top Appearance" htmlFor="fab-btt-style">
+                      <Select
+                        id="fab-btt-style"
+                        value={formState.floatingActions.backToTopStyle}
+                        onChange={(e) => updateFloatingField('backToTopStyle', e.target.value)}
+                        options={[
+                          { value: 'dark', label: 'Dark Gym Surface' },
+                          { value: 'accent', label: 'Aura Red Accent' },
+                          { value: 'glass', label: 'Frosted Dark Glass' },
+                        ]}
+                      />
+                    </FormField>
+                    <FormField label="Widget Corner Position" htmlFor="fab-position">
+                      <Select
+                        id="fab-position"
+                        value={formState.floatingActions.position}
+                        onChange={(e) => updateFloatingField('position', e.target.value)}
+                        options={[
+                          { value: 'right', label: 'Bottom Right' },
+                          { value: 'left', label: 'Bottom Left' },
+                        ]}
+                      />
+                    </FormField>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl border border-border-subtle bg-canvas/50 p-4">
+                    <div className="space-y-3">
+                      <Checkbox
+                        id="fab-wa-enabled"
+                        label="Enable WhatsApp Chat Button"
+                        description="Opens WhatsApp with a pre-filled inquiry message."
+                        checked={formState.floatingActions.whatsappEnabled}
+                        onChange={(e) => updateFloatingField('whatsappEnabled', e.target.checked)}
+                      />
+                      <FormField
+                        label="WhatsApp Number (Override)"
+                        htmlFor="fab-wa-number"
+                        error={floatingErrors.whatsappNumber}
+                        hint="Optional override. Falls back to Global Social WhatsApp if blank."
+                      >
+                        <Input
+                          id="fab-wa-number"
+                          placeholder="+91 98000 00000"
+                          error={Boolean(floatingErrors.whatsappNumber)}
+                          value={formState.floatingActions.whatsappNumber}
+                          onChange={(e) => updateFloatingField('whatsappNumber', e.target.value)}
+                        />
+                      </FormField>
+                      <FormField
+                        label="Default Pre-filled WhatsApp Message"
+                        htmlFor="fab-wa-message"
+                      >
+                        <Textarea
+                          id="fab-wa-message"
+                          rows={2}
+                          value={formState.floatingActions.whatsappMessage}
+                          onChange={(e) => updateFloatingField('whatsappMessage', e.target.value)}
+                          placeholder="Hello Aura Gym! I would like to know more about your membership plans and training programs."
+                        />
+                      </FormField>
+                    </div>
+
+                    <div className="space-y-3">
+                      <Checkbox
+                        id="fab-call-enabled"
+                        label="Enable Call Now Button"
+                        description="Triggers direct tel: dialer call to your front desk."
+                        checked={formState.floatingActions.callEnabled}
+                        onChange={(e) => updateFloatingField('callEnabled', e.target.checked)}
+                      />
+                      <FormField
+                        label="Call Phone Number (Override)"
+                        htmlFor="fab-call-number"
+                        error={floatingErrors.callNumber}
+                        hint="Optional override. Falls back to Global Gym Phone if blank."
+                      >
+                        <Input
+                          id="fab-call-number"
+                          placeholder="+91 98000 00000"
+                          error={Boolean(floatingErrors.callNumber)}
+                          value={formState.floatingActions.callNumber}
+                          onChange={(e) => updateFloatingField('callNumber', e.target.value)}
+                        />
+                      </FormField>
+                      <div className="grid grid-cols-3 gap-2.5 pt-1">
+                        <FormField label="Bottom (px)" htmlFor="fab-bottom-offset">
+                          <Input
+                            id="fab-bottom-offset"
+                            type="number"
+                            min={8}
+                            max={120}
+                            value={formState.floatingActions.bottomOffset}
+                            onChange={(e) => updateFloatingField('bottomOffset', e.target.value)}
+                          />
+                        </FormField>
+                        <FormField label="Size (px)" htmlFor="fab-button-size">
+                          <Input
+                            id="fab-button-size"
+                            type="number"
+                            min={44}
+                            max={64}
+                            value={formState.floatingActions.buttonSize}
+                            onChange={(e) => updateFloatingField('buttonSize', e.target.value)}
+                          />
+                        </FormField>
+                        <FormField label="Gap (px)" htmlFor="fab-button-gap">
+                          <Input
+                            id="fab-button-gap"
+                            type="number"
+                            min={6}
+                            max={28}
+                            value={formState.floatingActions.buttonGap}
+                            onChange={(e) => updateFloatingField('buttonGap', e.target.value)}
+                          />
+                        </FormField>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-[#121212] p-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                        Live Widget Preview
+                      </span>
+                      <Badge variant="neutral">
+                        {formState.floatingActions.position === 'left' ? 'Bottom Left' : 'Bottom Right'}
+                      </Badge>
+                    </div>
+                    <div className="relative h-64 w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#181818] via-[#101010] to-[#1B1B1B] p-4">
+                      <div className="space-y-2 opacity-45">
+                        <div className="h-3 w-28 rounded bg-white/15" />
+                        <div className="h-2.5 w-44 rounded bg-white/10" />
+                        <div className="h-2.5 w-36 rounded bg-white/10" />
+                      </div>
+                      <div
+                        className={`absolute bottom-4 ${
+                          formState.floatingActions.position === 'left' ? 'left-4' : 'right-4'
+                        }`}
+                      >
+                        <FloatingActionButtons
+                          previewMode
+                          previewConfig={{
+                            ...formState.floatingActions,
+                            whatsappNumber:
+                              formState.floatingActions.whatsappNumber?.trim() ||
+                              formState.whatsapp?.trim() ||
+                              '',
+                            callNumber:
+                              formState.floatingActions.callNumber?.trim() ||
+                              formState.phone?.trim() ||
+                              '',
+                          }}
+                        />
+                      </div>
+                      {!formState.floatingActions.enabled && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/60 text-xs font-medium text-text-secondary">
+                          Floating Actions Disabled
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5 rounded-lg border border-white/10 bg-canvas/80 p-3 text-[11px] text-text-secondary">
+                    <div className="truncate">
+                      <span className="font-semibold text-text-primary">WhatsApp link: </span>
+                      {buildWhatsAppUrl(
+                        formState.floatingActions.whatsappNumber || formState.whatsapp,
+                        formState.floatingActions.whatsappMessage
+                      ) || 'Not configured'}
+                    </div>
+                    <div className="truncate">
+                      <span className="font-semibold text-text-primary">Call link: </span>
+                      {buildTelUrl(formState.floatingActions.callNumber || formState.phone) ||
+                        'Not configured'}
+                    </div>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    id="fab-save-btn"
+                    variant="primary"
+                    loading={saving}
+                    leftIcon={<Save className="h-4 w-4" />}
+                    className="w-full"
+                  >
+                    Save Floating Action Settings
+                  </Button>
+                </div>
+              </div>
+            </Card>
           </form>
         )}
       </div>

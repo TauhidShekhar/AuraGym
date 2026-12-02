@@ -1298,6 +1298,15 @@ export const updateAdminSettings = asyncHandler(async (req, res) => {
   if (payload.sectionVisibility && existingObj.sectionVisibility) {
     payload.sectionVisibility = { ...existingObj.sectionVisibility, ...payload.sectionVisibility };
   }
+  if (payload.socialLinks && existingObj.socialLinks) {
+    payload.socialLinks = { ...existingObj.socialLinks, ...payload.socialLinks };
+  }
+  if (payload.trainingSettings && existingObj.trainingSettings) {
+    payload.trainingSettings = { ...existingObj.trainingSettings, ...payload.trainingSettings };
+  }
+  if (payload.floatingActions && existingObj.floatingActions) {
+    payload.floatingActions = { ...existingObj.floatingActions, ...payload.floatingActions };
+  }
 
   const settings = await WebsiteSettings.findOneAndUpdate(
     { singletonKey: 'default' },

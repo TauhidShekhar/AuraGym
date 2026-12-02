@@ -246,6 +246,27 @@ const websiteSettingsSchema = new mongoose.Schema(
       cancellationNoticeHours: { type: Number, default: 12, min: 0, max: 168 },
       bookingWindowDays: { type: Number, default: 30, min: 1, max: 180 },
     },
+    floatingActions: {
+      enabled: { type: Boolean, default: true },
+      showOnPublic: { type: Boolean, default: true },
+      desktopVisible: { type: Boolean, default: true },
+      mobileVisible: { type: Boolean, default: true },
+      scrollThreshold: { type: Number, default: 300, min: 50, max: 2000 },
+      backToTopEnabled: { type: Boolean, default: true },
+      backToTopStyle: { type: String, enum: ['dark', 'accent', 'glass'], default: 'dark' },
+      whatsappEnabled: { type: Boolean, default: true },
+      whatsappNumber: { type: String, default: '' },
+      whatsappMessage: {
+        type: String,
+        default: 'Hello Aura Gym! I would like to know more about your membership plans and training programs.',
+      },
+      callEnabled: { type: Boolean, default: true },
+      callNumber: { type: String, default: '' },
+      position: { type: String, enum: ['right', 'left'], default: 'right' },
+      bottomOffset: { type: Number, default: 20, min: 8, max: 120 },
+      buttonSize: { type: Number, default: 48, min: 40, max: 64 },
+      buttonGap: { type: Number, default: 12, min: 6, max: 28 },
+    },
   },
   { timestamps: true }
 );

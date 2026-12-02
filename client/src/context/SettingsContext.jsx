@@ -7,6 +7,7 @@ import {
   TRAINING_SERVICES,
   WHY_CHOOSE_AURA,
 } from '../data/publicData';
+import { DEFAULT_FLOATING_ACTIONS } from '../utils/contactLinks';
 
 const SettingsContext = createContext(null);
 const SYNC_CHANNEL_NAME = 'auragym_live_sync';
@@ -234,6 +235,10 @@ export function SettingsProvider({ children }) {
       socialLinks: {
         ...SITE_SETTINGS_PLACEHOLDER.socialLinks,
         ...(src.socialLinks || {}),
+      },
+      floatingActions: {
+        ...DEFAULT_FLOATING_ACTIONS,
+        ...(src.floatingActions || {}),
       },
     };
   }, [rawSettings]);
