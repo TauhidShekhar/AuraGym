@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "background": "#131313",
+          "on-surface": "#e5e2e1",
+          "secondary-fixed": "#e4e2e1",
+          "surface-bright": "#3a3939",
+          "on-tertiary-fixed-variant": "#930012",
+          "on-surface-variant": "#e4beb9",
+          "surface-container-lowest": "#0e0e0e",
+          "tertiary-container": "#ff5450",
+          "primary-fixed": "#ffdad6",
+          "on-primary-fixed": "#410002",
+          "surface-variant": "#353534",
+          "on-primary-fixed-variant": "#93000d",
+          "inverse-surface": "#e5e2e1",
+          "inverse-on-surface": "#313030",
+          "tertiary": "#ffb3ad",
+          "surface-dim": "#131313",
+          "on-secondary-fixed": "#1b1c1c",
+          "on-tertiary-container": "#5c0007",
+          "primary-fixed-dim": "#ffb4ac",
+          "secondary-container": "#474746",
+          "primary": "#ffb4ac",
+          "on-error-container": "#ffdad6",
+          "tertiary-fixed-dim": "#ffb3ad",
+          "inverse-primary": "#bb171c",
+          "outline": "#ab8985",
+          "surface-container-high": "#2a2a2a",
+          "on-background": "#e5e2e1",
+          "tertiary-fixed": "#ffdad7",
+          "surface-container": "#201f1f",
+          "error-container": "#93000a",
+          "on-tertiary": "#68000a",
+          "secondary-fixed-dim": "#c8c6c5",
+          "on-error": "#690005",
+          "secondary": "#c8c6c5",
+          "on-secondary-container": "#b7b5b4",
+          "on-tertiary-fixed": "#410004",
+          "on-primary-container": "#5c0005",
+          "outline-variant": "#5b403d",
+          "primary-container": "#ff544c",
+          "on-secondary-fixed-variant": "#474746",
+          "on-primary": "#690006",
+          "surface-tint": "#ffb4ac",
+          "error": "#ffb4ab",
+          "surface-container-highest": "#353534",
+          "surface": "#131313",
+          "on-secondary": "#303030",
+          "surface-container-low": "#1c1b1b"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xs": "0.25rem",
+          "margin-mobile": "1.25rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "gutter-mobile": "1rem",
+          "gutter": "1.5rem",
+          "margin": "3rem"
+        },
+        "fontFamily": {
+          "display": ["Manrope"],
+          "headline-lg-mobile": ["Manrope"],
+          "headline-sm": ["Manrope"],
+          "label-md": ["Inter"],
+          "body-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "title-md": ["Inter"],
+          "display-mobile": ["Manrope"],
+          "headline-lg": ["Manrope"],
+          "title-lg": ["Inter"],
+          "label-sm": ["Inter"],
+          "caption": ["Inter"],
+          "headline-md": ["Manrope"]
+        },
+        "fontSize": {
+          "display": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "headline-sm": ["20px", {"lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "title-md": ["16px", {"lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "600"}],
+          "display-mobile": ["40px", {"lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "800"}],
+          "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "title-lg": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+          "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+          "caption": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-surface-container-highest z-50 flex flex-col"><div class="h-20 flex items-center gap-space-sm px-space-lg border-b border-surface-container-highest"><img alt="Aura Gym Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCQOJX4ZMk1oWwOJh6CNx5xN-5TKX5qWs6_6LmFDKgRqhcfua9XRWis9Ggm-0b-3DdrcnElx-ndau-1HSJnfDOzxKTJnkckyuBshdf4tz8_eu289lGWz5CyDFMhYgwWDlqMkIxC8nLXfIMPfhV1HD-xjUVCSy7MrRyPRClDwzkU8sKhrbrfTroU310OGKP0Cs6bYiqC-Vmjpq8IVCnJfP9Lwuf-gRPqNaHl3s2rtdfDKg"/><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">PORTAL</span></div><nav class="flex-1 px-space-sm py-space-md space-y-space-xs overflow-y-auto" data-active-classes="bg-surface-container text-on-surface border-l-2 border-primary-container font-title-md"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded transition-colors bg-surface-container text-on-surface border-l-2 border-primary-container font-title-md" data-path="member-portal" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span>Portal Overview</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="member-classes" href="#"><span class="material-symbols-outlined text-[20px]">fitness_center</span>Book Sessions</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="member-performance" href="#"><span class="material-symbols-outlined text-[20px]">vital_signs</span>Biometrics &amp; Output</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="member-billing" href="#"><span class="material-symbols-outlined text-[20px]">credit_card</span>Plan &amp; Billing</a><div class="pt-space-md pb-space-xs px-space-md font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/60">Public Site</div><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">arrow_back</span>Return to Site</a></nav><div class="p-space-md border-t border-surface-container-highest"><div class="flex items-center gap-space-sm p-space-xs rounded bg-surface-container-low"><img alt="Profile" class="w-9 h-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd0vqAFwp3hlB37FlFP-sO6b5FjOzrs7wOmGR4GZmNQCRPJ1sUNFc9_qAIHIVvzbjjRqbd7KJ4hTMMCEavI61R6pp19hGoMuXqhkubh-Xk-S7lZRKkiRPcDW-socJptMj9tjJ7Fr4zwSIn7TM_DNunpQcAqAy_gv2wHc5FpcFcQRdsUEj0uGYZlPd0uG3CZoROOMTCcViL2GU-FFTcmGnHbfbklHdqD15qYu81lwu3"/><div class="min-w-0 flex-1"><p class="font-label-md text-label-md text-on-surface truncate">Marcus Vance</p><p class="font-caption text-caption text-primary truncate">Elite Tier Member</p></div><a class="text-on-surface-variant hover:text-on-surface" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span></a></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-20 bg-surface/90 backdrop-blur-xl border-b border-surface-container-highest z-40 flex items-center justify-between px-gutter md:px-margin"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md uppercase tracking-wider"><span class="material-symbols-outlined text-[18px]">bolt</span><span>Live Hub: Metropolis Flagship</span></div></div><div class="flex items-center gap-space-md"><button class="w-9 h-9 rounded bg-surface-container-low border border-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">notifications</span></button><a class="inline-flex items-center px-space-md py-space-xs rounded bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider hover:bg-tertiary-container transition-all" data-path="join-now" href="#">Upgrade Plan</a><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-surface-container-highest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd0vqAFwp3hlB37FlFP-sO6b5FjOzrs7wOmGR4GZmNQCRPJ1sUNFc9_qAIHIVvzbjjRqbd7KJ4hTMMCEavI61R6pp19hGoMuXqhkubh-Xk-S7lZRKkiRPcDW-socJptMj9tjJ7Fr4zwSIn7TM_DNunpQcAqAy_gv2wHc5FpcFcQRdsUEj0uGYZlPd0uG3CZoROOMTCcViL2GU-FFTcmGnHbfbklHdqD15qYu81lwu3"/></div></header><main class="relative pt-20 bg-background"><div class="flex flex-col w-full">
+<div class="px-gutter md:px-margin pt-space-md pb-space-xl flex flex-col gap-space-lg">
+<!-- Header Administrative Block -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">HQ Telemetry Active</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Aura Gym Administration</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Real-time facility management, member analytics, and financial overview across all conditioning zones.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Time Filter Selector -->
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-space-sm py-1.5 rounded font-label-md text-label-md text-on-surface bg-surface-container-high transition-colors">
+            Last 30 Days
+          </button>
+<button class="px-space-sm py-1.5 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+            This Month
+          </button>
+<button class="px-space-sm py-1.5 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+            Year to Date
+          </button>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md uppercase tracking-wider transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+            Export Report
+          </button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider transition-all shadow-md">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+            + Add New Member
+          </button>
+</div>
+</div>
+</div>
+<!-- Administrative KPI Cards (5 metrics) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Metric 1: Total Members -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Members</span>
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">groups</span>
+</div>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">1,248</div>
+<div class="mt-space-xs flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center text-secondary-fixed text-[13px] font-semibold">
+<span class="material-symbols-outlined text-[16px] text-[#22C55E]">arrow_upward</span>
+<span class="text-[#22C55E]">+12%</span>
+</span>
+<span>vs last month</span>
+</div>
+</div>
+</div>
+<!-- Metric 2: Active Members -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Active Floor</span>
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">1,085</div>
+<div class="mt-space-xs flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-semibold text-[11px]">
+              87% RETENTION
+            </span>
+<span>tier index</span>
+</div>
+</div>
+</div>
+<!-- Metric 3: Expired / Pending -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Expired / Pending</span>
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]">timer_off</span>
+</div>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">163</div>
+<div class="mt-space-xs flex items-center gap-1.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+              24 expiring this week
+            </span>
+</div>
+</div>
+</div>
+<!-- Metric 4: Monthly Revenue -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Monthly Revenue</span>
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-[#22C55E]">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">₹4,82,500</div>
+<div class="mt-space-xs flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center text-[#22C55E] text-[13px] font-semibold">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+              +18.4%
+            </span>
+<span>MoM run-rate</span>
+</div>
+</div>
+</div>
+<!-- Metric 5: Total Transactions -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Transactions</span>
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">credit_score</span>
+</div>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">342</div>
+<div class="mt-space-xs flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center text-[#22C55E] text-[12px] font-semibold">
+              99.2%
+            </span>
+<span>Razorpay settlement</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Analytics & Charts Section (2-Column Bento) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left: Revenue & Plan Sales Breakdown (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container p-space-lg rounded-xl flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Financial Distribution</span>
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold">Revenue &amp; Plan Distribution</h2>
+</div>
+<div class="flex items-center gap-space-md text-label-sm font-label-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span> Monthly
+            </span>
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span> 6-Month Pass
+            </span>
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-bright"></span> Annual Elite
+            </span>
+</div>
+</div>
+<!-- Graphic Visualization Component: Area/Bar Hybrid -->
+<div class="w-full h-56 pt-space-sm flex flex-col justify-end">
+<div class="w-full flex items-end justify-between gap-2 h-44 px-2">
+<!-- W1 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group cursor-pointer">
+<div class="w-full bg-surface-container-high rounded-t flex flex-col justify-end overflow-hidden h-[55%] group-hover:brightness-125 transition-all">
+<div class="w-full bg-surface-bright h-[20%]"></div>
+<div class="w-full bg-primary h-[35%]"></div>
+<div class="w-full bg-primary-container h-[45%]"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">W1</span>
+</div>
+<!-- W2 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group cursor-pointer">
+<div class="w-full bg-surface-container-high rounded-t flex flex-col justify-end overflow-hidden h-[72%] group-hover:brightness-125 transition-all">
+<div class="w-full bg-surface-bright h-[25%]"></div>
+<div class="w-full bg-primary h-[30%]"></div>
+<div class="w-full bg-primary-container h-[45%]"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">W2</span>
+</div>
+<!-- W3 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group cursor-pointer">
+<div class="w-full bg-surface-container-high rounded-t flex flex-col justify-end overflow-hidden h-[64%] group-hover:brightness-125 transition-all">
+<div class="w-full bg-surface-bright h-[15%]"></div>
+<div class="w-full bg-primary h-[40%]"></div>
+<div class="w-full bg-primary-container h-[45%]"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">W3</span>
+</div>
+<!-- W4 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group cursor-pointer">
+<div class="w-full bg-surface-container-high rounded-t flex flex-col justify-end overflow-hidden h-[90%] group-hover:brightness-125 transition-all">
+<div class="w-full bg-surface-bright h-[30%]"></div>
+<div class="w-full bg-primary h-[35%]"></div>
+<div class="w-full bg-primary-container h-[35%]"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">W4</span>
+</div>
+<!-- Projection -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group cursor-pointer">
+<div class="w-full bg-surface-container-high/60 rounded-t flex flex-col justify-end overflow-hidden h-[82%] group-hover:brightness-125 transition-all">
+<div class="w-full bg-surface-bright/70 h-[30%]"></div>
+<div class="w-full bg-primary/70 h-[30%]"></div>
+<div class="w-full bg-primary-container/70 h-[40%]"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary">Proj</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-sm pt-space-md mt-space-md bg-surface-container-low p-space-sm rounded-lg">
+<div>
+<span class="font-caption text-caption text-on-surface-variant">Monthly Recurring</span>
+<p class="font-title-md text-title-md text-on-surface font-bold">₹2,14,000</p>
+</div>
+<div>
+<span class="font-caption text-caption text-on-surface-variant">6-Month Packs</span>
+<p class="font-title-md text-title-md text-on-surface font-bold">₹1,45,500</p>
+</div>
+<div>
+<span class="font-caption text-caption text-on-surface-variant">Annual Elite Sub</span>
+<p class="font-title-md text-title-md text-on-surface font-bold">₹1,23,000</p>
+</div>
+</div>
+</div>
+<!-- Right: Member Attendance & Peak Floor Hours (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container p-space-lg rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Facility Operations</span>
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-high text-on-surface">Peak: 7 PM - 8 PM</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold mt-1">Floor Density &amp; Hours</h2>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Average hourly athlete volume across 6 AM - 10 PM</p>
+</div>
+<!-- Attendance Bar Progression -->
+<div class="my-space-md space-y-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-12 font-caption text-caption text-on-surface-variant">06:00</span>
+<div class="flex-1 bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-surface-bright h-full rounded-full" style="width: 45%;"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-on-surface">54</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-12 font-caption text-caption text-on-surface-variant">08:00</span>
+<div class="flex-1 bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 82%;"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-on-surface">118</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-12 font-caption text-caption text-on-surface-variant">12:00</span>
+<div class="flex-1 bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-surface-bright h-full rounded-full" style="width: 32%;"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-on-surface">38</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-12 font-caption text-caption text-on-surface-variant">17:00</span>
+<div class="flex-1 bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 78%;"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-on-surface">104</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-12 font-caption text-caption text-on-surface-variant">19:00</span>
+<div class="flex-1 bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 96%;"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm font-bold text-tertiary">142</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-12 font-caption text-caption text-on-surface-variant">21:00</span>
+<div class="flex-1 bg-surface-container-low h-3 rounded-full overflow-hidden">
+<div class="bg-surface-bright h-full rounded-full" style="width: 58%;"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-on-surface">76</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-tertiary">sensors</span>
+<span class="font-body-md text-body-md text-on-surface">Live Occupancy Now:</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-extrabold tracking-wide">64 / 150 <span class="font-caption text-caption text-on-surface-variant font-normal">Cap</span></span>
+</div>
+</div>
+</div>
+<!-- Live Table: Recent Member Activities & Subscriptions -->
+<div class="bg-surface-container rounded-xl overflow-hidden flex flex-col">
+<div class="p-space-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Transactions &amp; Ingestion</span>
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold">Recent Member Subscriptions</h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-on-surface-variant">search</span>
+<input class="pl-9 pr-space-md py-1.5 rounded bg-surface-container-low text-on-surface text-body-md font-body-md placeholder:text-on-surface-variant/50 focus:outline-none focus:bg-surface-container-high w-64" placeholder="Search members, receipt..." type="text"/>
+</div>
+<button class="p-2 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<tr>
+<th class="py-3 px-space-lg">Member</th>
+<th class="py-3 px-space-md">Tier / Plan</th>
+<th class="py-3 px-space-md">Amount</th>
+<th class="py-3 px-space-md">Method</th>
+<th class="py-3 px-space-md">Date &amp; Time</th>
+<th class="py-3 px-space-md">Status</th>
+<th class="py-3 px-space-lg text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-none font-body-md text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="py-3.5 px-space-lg flex items-center gap-space-sm">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Athletic male member profile portrait in dark moody gym light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqz9KGJcg7yFfj6vr9wIj8rnG2-bXBM-12Jb193xq4WienhL-RUwjUr21neb68jAps-TbUPn-uZpOSYBI1IveX6PnrVjxpYrUFTMreeQnaRbWyA9PnJDLAlpPPw8gHlBo6aKZXBVyev-Rj3QvNkqfgBN1CZvre5Bk9xVKYztJN7HCrERk8YorVKUywKFH2HlcdGm5tW3X4-VBzu2D3BZLxtQ-e1FTMhMnMGYUP2wcv"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Vikram Aditya</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">vikram.aditya@aura.io</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-title-md text-title-md text-on-surface">Annual Elite</span>
+</td>
+<td class="py-3.5 px-space-md font-bold text-on-surface">₹32,000</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 font-caption text-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-[#22C55E]">check_circle</span>
+                  Razorpay UPI
+                </span>
+</td>
+<td class="py-3.5 px-space-md font-caption text-caption text-on-surface-variant">
+                Today, 14:28
+              </td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#22C55E]/15 text-[#22C55E] font-label-sm text-label-sm font-semibold">
+                  Active
+                </span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="View Profile">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Edit Member">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-high/60 transition-colors">
+<td class="py-3.5 px-space-lg flex items-center gap-space-sm">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Athletic female member portrait with sharp focused expression and gym background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAwaBa__zZXTRg9KqR8ITAK6GM8lnsg9KLiL3FYFwGohHFa9DbE4WMMOlnwl3m55xtuoECmm4GpsnS0ImwT_60CWwZK2iKCiC7bPRV-S2fvcIxTUMbc6lgbFFNenisKg22qWMWLKB0CfUz71f1Lv6AyMuktmMQdCuPjZNpIovzkC2Eg3rxw1pZJPX69xB0pfVujiZavMNzDEDiVw6Fjr83UXDjnmcP0-PipcLPtVm4"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Ananya Sharma</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">ananya.s@gmail.com</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-title-md text-title-md text-on-surface">6-Month Conditioning</span>
+</td>
+<td class="py-3.5 px-space-md font-bold text-on-surface">₹18,500</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 font-caption text-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-[#22C55E]">credit_card</span>
+                  Razorpay Card
+                </span>
+</td>
+<td class="py-3.5 px-space-md font-caption text-caption text-on-surface-variant">
+                Yesterday, 19:10
+              </td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold">
+                  Expiring Soon
+                </span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="View Profile">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Edit Member">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="py-3.5 px-space-lg flex items-center gap-space-sm">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Senior powerlifter gym member smiling confidently in sports gear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0u77d0oeL0O7McYukRM7G594tIdPuXyCZNSeA9pGPSudJlirfjQy5YC5umm8S9WGrrM3COMIrEk2zPzT_ppQ-dk2D4r5c9_3Xw9TqYHQIN2LwcMx5TX82GajbN9LI50FMu4igwmr8CsVBqmnje5bC5ptXjvxwDvgWXKP0U33a6Efsuyr4GLmQwCdfrLETVrMcvWfiuZlf_Ti4peq0T_apV7_pwe3dI_N0WxJilBql"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Devraj Malhotra</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">devraj.fit@yahoo.com</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-title-md text-title-md text-on-surface">Monthly Access</span>
+</td>
+<td class="py-3.5 px-space-md font-bold text-on-surface">₹4,200</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 font-caption text-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-[#22C55E]">check_circle</span>
+                  Razorpay NetBanking
+                </span>
+</td>
+<td class="py-3.5 px-space-md font-caption text-caption text-on-surface-variant">
+                22 May, 10:45
+              </td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+                  Pending Sync
+                </span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="View Profile">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Edit Member">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-high/60 transition-colors">
+<td class="py-3.5 px-space-lg flex items-center gap-space-sm">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Athletic woman practicing mobility routine headshot in luxury fitness studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6ch-S3mQB_Rf5N_zPveYJCTiRgZ0zbW7tW9vh6tXlujk_gJ1j4pHcSl3geVGSY05LS5ZwC4M9O3Hmp_4buoO6-5WW5aZaSQ8my9EmC-3VTO4Cc4T1ftpQPcgE7uMy32CuO9f-63LVUzH0PuQPKzb50sukfUvFGppnFAM2aKyWmlCAgXgldShCPNs_4KGd3QELmG52XVoYUAzP0MVUaXJJJq7pZYAVx0g_KsqnrG1r"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Kavita Iyer</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">kavita.iyer@outlook.com</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-title-md text-title-md text-on-surface">Annual Elite</span>
+</td>
+<td class="py-3.5 px-space-md font-bold text-on-surface">₹32,000</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 font-caption text-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-[#22C55E]">check_circle</span>
+                  Razorpay UPI
+                </span>
+</td>
+<td class="py-3.5 px-space-md font-caption text-caption text-on-surface-variant">
+                21 May, 18:02
+              </td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#22C55E]/15 text-[#22C55E] font-label-sm text-label-sm font-semibold">
+                  Active
+                </span>
+</td>
+<td class="py-3.5 px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="View Profile">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Edit Member">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant">Showing 4 of 342 recent transactions</span>
+<button class="font-label-md text-label-md text-primary hover:text-on-surface font-semibold uppercase tracking-wider flex items-center gap-1">
+          View All Transactions <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Quick Management Operations (3-column cards) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Module 1: Pending Renewals -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Action Required</span>
+<span class="w-6 h-6 rounded-full bg-error-container text-on-error-container text-center font-label-sm text-label-sm flex items-center justify-center font-bold">24</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Pending Renewals</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1">
+            Members past expiration threshold requiring outreach and personal retention contact.
+          </p>
+<div class="mt-space-md space-y-space-xs">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Rohan Sen</span>
+<span class="font-caption text-caption text-on-surface-variant">Expired 2 days ago</span>
+</div>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-primary-container hover:text-on-primary-container transition-colors">
+                Contact
+              </button>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Nisha Patel</span>
+<span class="font-caption text-caption text-on-surface-variant">Expires in 24 hrs</span>
+</div>
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-primary-container hover:text-on-primary-container transition-colors">
+                Contact
+              </button>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full py-2 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">outgoing_mail</span>
+          Trigger Automated Follow-ups
+        </button>
+</div>
+<!-- Module 2: Recent Contact Messages -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Inbound Inquiries</span>
+<span class="inline-flex px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">5 Unread</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Desk &amp; Web Messages</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1">
+            Questions regarding elite personal training blocks and facility access passes.
+          </p>
+<div class="mt-space-md space-y-space-xs">
+<div class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Sameer Verma</span>
+<span class="font-caption text-caption text-on-surface-variant">10m ago</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant line-clamp-1">
+                "Interested in scheduling trial for Olympic lifting platforms..."
+              </p>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Tanya Bose</span>
+<span class="font-caption text-caption text-on-surface-variant">42m ago</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant line-clamp-1">
+                "Requesting corporate package options for our design studio..."
+              </p>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full py-2 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">forum</span>
+          Open Support Inbox
+        </button>
+</div>
+<!-- Module 3: Equipment & Facility Maintenance Status -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-[#22C55E] uppercase tracking-wider">Facility Health</span>
+<span class="font-caption text-caption text-on-surface-variant">Zone 1 &amp; 2 Clear</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Equipment Maintenance</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1">
+            Bi-weekly machinery diagnostic logs, cabling inspection, and sanitization status.
+          </p>
+<div class="mt-space-md space-y-space-xs">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-tertiary">build_circle</span>
+<span class="font-title-md text-title-md text-on-surface">Cable Crossover #02</span>
+</div>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-high text-primary">In Service</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-[#22C55E]">task_alt</span>
+<span class="font-title-md text-title-md text-on-surface">Cold Plunges &amp; Saunas</span>
+</div>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-[#22C55E]/15 text-[#22C55E]">Optimal</span>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full py-2 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">engineering</span>
+          View Maintenance Log
+        </button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

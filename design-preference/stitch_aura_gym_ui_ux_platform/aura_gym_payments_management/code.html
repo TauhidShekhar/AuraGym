@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "background": "#131313",
+          "on-surface": "#e5e2e1",
+          "secondary-fixed": "#e4e2e1",
+          "surface-bright": "#3a3939",
+          "on-tertiary-fixed-variant": "#930012",
+          "on-surface-variant": "#e4beb9",
+          "surface-container-lowest": "#0e0e0e",
+          "tertiary-container": "#ff5450",
+          "primary-fixed": "#ffdad6",
+          "on-primary-fixed": "#410002",
+          "surface-variant": "#353534",
+          "on-primary-fixed-variant": "#93000d",
+          "inverse-surface": "#e5e2e1",
+          "inverse-on-surface": "#313030",
+          "tertiary": "#ffb3ad",
+          "surface-dim": "#131313",
+          "on-secondary-fixed": "#1b1c1c",
+          "on-tertiary-container": "#5c0007",
+          "primary-fixed-dim": "#ffb4ac",
+          "secondary-container": "#474746",
+          "primary": "#ffb4ac",
+          "on-error-container": "#ffdad6",
+          "tertiary-fixed-dim": "#ffb3ad",
+          "inverse-primary": "#bb171c",
+          "outline": "#ab8985",
+          "surface-container-high": "#2a2a2a",
+          "on-background": "#e5e2e1",
+          "tertiary-fixed": "#ffdad7",
+          "surface-container": "#201f1f",
+          "error-container": "#93000a",
+          "on-tertiary": "#68000a",
+          "secondary-fixed-dim": "#c8c6c5",
+          "on-error": "#690005",
+          "secondary": "#c8c6c5",
+          "on-secondary-container": "#b7b5b4",
+          "on-tertiary-fixed": "#410004",
+          "on-primary-container": "#5c0005",
+          "outline-variant": "#5b403d",
+          "primary-container": "#ff544c",
+          "on-secondary-fixed-variant": "#474746",
+          "on-primary": "#690006",
+          "surface-tint": "#ffb4ac",
+          "error": "#ffb4ab",
+          "surface-container-highest": "#353534",
+          "surface": "#131313",
+          "on-secondary": "#303030",
+          "surface-container-low": "#1c1b1b"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xs": "0.25rem",
+          "margin-mobile": "1.25rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "gutter-mobile": "1rem",
+          "gutter": "1.5rem",
+          "margin": "3rem"
+        },
+        "fontFamily": {
+          "display": ["Manrope"],
+          "headline-lg-mobile": ["Manrope"],
+          "headline-sm": ["Manrope"],
+          "label-md": ["Inter"],
+          "body-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "title-md": ["Inter"],
+          "display-mobile": ["Manrope"],
+          "headline-lg": ["Manrope"],
+          "title-lg": ["Inter"],
+          "label-sm": ["Inter"],
+          "caption": ["Inter"],
+          "headline-md": ["Manrope"]
+        },
+        "fontSize": {
+          "display": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "headline-sm": ["20px", {"lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "title-md": ["16px", {"lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "600"}],
+          "display-mobile": ["40px", {"lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "800"}],
+          "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "title-lg": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+          "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+          "caption": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-surface-container-highest z-50 flex flex-col"><div class="h-20 flex items-center gap-space-sm px-space-lg border-b border-surface-container-highest"><img alt="Aura Gym Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCQOJX4ZMk1oWwOJh6CNx5xN-5TKX5qWs6_6LmFDKgRqhcfua9XRWis9Ggm-0b-3DdrcnElx-ndau-1HSJnfDOzxKTJnkckyuBshdf4tz8_eu289lGWz5CyDFMhYgwWDlqMkIxC8nLXfIMPfhV1HD-xjUVCSy7MrRyPRClDwzkU8sKhrbrfTroU310OGKP0Cs6bYiqC-Vmjpq8IVCnJfP9Lwuf-gRPqNaHl3s2rtdfDKg"/><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">PORTAL</span></div><nav class="flex-1 px-space-sm py-space-md space-y-space-xs overflow-y-auto" data-active-classes="bg-surface-container text-on-surface border-l-2 border-primary-container font-title-md"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="member-portal" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span>Portal Overview</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="member-classes" href="#"><span class="material-symbols-outlined text-[20px]">fitness_center</span>Book Sessions</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="member-performance" href="#"><span class="material-symbols-outlined text-[20px]">vital_signs</span>Biometrics &amp; Output</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="member-billing" href="#"><span class="material-symbols-outlined text-[20px]">credit_card</span>Plan &amp; Billing</a><div class="pt-space-md pb-space-xs px-space-md font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/60">Public Site</div><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">arrow_back</span>Return to Site</a></nav><div class="p-space-md border-t border-surface-container-highest"><div class="flex items-center gap-space-sm p-space-xs rounded bg-surface-container-low"><img alt="Profile" class="w-9 h-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd0vqAFwp3hlB37FlFP-sO6b5FjOzrs7wOmGR4GZmNQCRPJ1sUNFc9_qAIHIVvzbjjRqbd7KJ4hTMMCEavI61R6pp19hGoMuXqhkubh-Xk-S7lZRKkiRPcDW-socJptMj9tjJ7Fr4zwSIn7TM_DNunpQcAqAy_gv2wHc5FpcFcQRdsUEj0uGYZlPd0uG3CZoROOMTCcViL2GU-FFTcmGnHbfbklHdqD15qYu81lwu3"/><div class="min-w-0 flex-1"><p class="font-label-md text-label-md text-on-surface truncate">Marcus Vance</p><p class="font-caption text-caption text-primary truncate">Elite Tier Member</p></div><a class="text-on-surface-variant hover:text-on-surface" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span></a></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-20 bg-surface/90 backdrop-blur-xl border-b border-surface-container-highest z-40 flex items-center justify-between px-gutter md:px-margin"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md uppercase tracking-wider"><span class="material-symbols-outlined text-[18px]">bolt</span><span>Live Hub: Metropolis Flagship</span></div></div><div class="flex items-center gap-space-md"><button class="w-9 h-9 rounded bg-surface-container-low border border-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">notifications</span></button><a class="inline-flex items-center px-space-md py-space-xs rounded bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider hover:bg-tertiary-container transition-all" data-path="join-now" href="#">Upgrade Plan</a><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-surface-container-highest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd0vqAFwp3hlB37FlFP-sO6b5FjOzrs7wOmGR4GZmNQCRPJ1sUNFc9_qAIHIVvzbjjRqbd7KJ4hTMMCEavI61R6pp19hGoMuXqhkubh-Xk-S7lZRKkiRPcDW-socJptMj9tjJ7Fr4zwSIn7TM_DNunpQcAqAy_gv2wHc5FpcFcQRdsUEj0uGYZlPd0uG3CZoROOMTCcViL2GU-FFTcmGnHbfbklHdqD15qYu81lwu3"/></div></header><main class="relative pt-20 bg-background"><div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow -->
+<div class="relative w-full overflow-hidden px-gutter md:px-margin py-space-xl">
+<div class="absolute -top-32 right-12 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Header Section with Tactical Layout -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg mb-space-xl relative z-10">
+<div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-widest text-primary mb-space-xs">
+<span class="inline-block w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+          Financial Telemetry • Node BLR-01
+        </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Payment Gateway &amp; Revenue Transactions</h1>
+<p class="font-body-md text-body-md text-on-surface-variant/80 mt-1 max-w-2xl">
+          Real-time Razorpay settlement telemetry, membership invoicing, and transaction audits.
+        </p>
+</div>
+<!-- Action Toolbar -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span>Date Range: Last 30 Days</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Download GST Ledger</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-primary-container text-on-primary font-label-md text-label-md uppercase tracking-wider hover:bg-tertiary-container shadow-md hover:shadow-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+<span>Manual Reconciliation</span>
+</button>
+</div>
+</div>
+<!-- 4 KPI Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Metric 1 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 h-1 w-full bg-surface-container-highest group-hover:bg-primary-container transition-colors"></div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Gross Ingestion (30D)</span>
+<span class="p-1 rounded bg-surface-container text-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+</span>
+</div>
+<div class="my-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">₹4,82,500</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-primary mt-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>+18.4% vs prev period</span>
+</div>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 h-1 w-full bg-surface-container-highest group-hover:bg-primary-container transition-colors"></div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Settlement Rate</span>
+<span class="p-1 rounded bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-[18px]">flash_on</span>
+</span>
+</div>
+<div class="my-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">99.2%</div>
+<div class="font-caption text-caption text-on-surface-variant mt-1">Razorpay Instant Settlement Active</div>
+</div>
+<!-- Micro Zone Bar -->
+<div class="grid grid-cols-5 gap-1 w-full">
+<div class="h-1.5 rounded-sm bg-primary"></div>
+<div class="h-1.5 rounded-sm bg-primary"></div>
+<div class="h-1.5 rounded-sm bg-primary"></div>
+<div class="h-1.5 rounded-sm bg-primary"></div>
+<div class="h-1.5 rounded-sm bg-primary-container"></div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 h-1 w-full bg-surface-container-highest group-hover:bg-primary-container transition-colors"></div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Total Transactions</span>
+<span class="p-1 rounded bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</span>
+</div>
+<div class="my-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">342</div>
+<div class="flex items-center gap-2 font-caption text-caption mt-1 text-on-surface-variant">
+<span class="text-on-surface font-semibold">328 Success</span>
+<span>•</span>
+<span class="text-error font-semibold">9 Failed</span>
+<span>•</span>
+<span class="text-tertiary">5 Pend.</span>
+</div>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="bg-primary h-full" style="width: 95%;"></div>
+<div class="bg-error h-full" style="width: 3%;"></div>
+<div class="bg-tertiary h-full" style="width: 2%;"></div>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 left-0 h-1 w-full bg-surface-container-highest group-hover:bg-primary-container transition-colors"></div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Average Ticket Size</span>
+<span class="p-1 rounded bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+</span>
+</div>
+<div class="my-space-md">
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">₹4,120</div>
+<div class="font-caption text-caption text-on-surface-variant mt-1">Driven by Annual Apex Tier intake</div>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>+₹340 vs last quarter benchmark</span>
+</div>
+</div>
+</div>
+<!-- Ingestion & Reconciliation Bar -->
+<div class="bg-surface-container-low p-space-md rounded-xl mb-space-lg flex flex-col gap-space-md">
+<!-- Search & Primary Filters -->
+<div class="flex flex-col lg:flex-row gap-space-md items-center justify-between">
+<div class="relative w-full lg:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-11 pl-10 pr-4 bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/50 rounded font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Search by TXN, Razorpay Order ID, Name or VPA..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm w-full lg:w-auto justify-start lg:justify-end">
+<!-- Method Dropdown -->
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container text-on-surface font-body-md text-body-md cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">credit_card</span>
+<span>All Methods</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">keyboard_arrow_down</span>
+</div>
+<!-- Amount Range -->
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container text-on-surface font-body-md text-body-md cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">tune</span>
+<span>Amount: Any</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">keyboard_arrow_down</span>
+</div>
+<!-- Export -->
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container-high text-on-surface hover:bg-surface-bright transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Status Filter Tabs -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 pt-1">
+<button class="px-space-md py-1.5 rounded-full bg-surface-bright text-on-surface font-label-sm text-label-sm whitespace-nowrap">
+          All Transactions <span class="ml-1 text-primary-fixed-dim">342</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-colors whitespace-nowrap">
+          Successful <span class="ml-1 text-on-surface">328</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-colors whitespace-nowrap">
+          Failed / Declined <span class="ml-1 text-error">9</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-colors whitespace-nowrap">
+          Pending Verification <span class="ml-1 text-tertiary">5</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-colors whitespace-nowrap">
+          Refunded <span class="ml-1 text-secondary">2</span>
+</button>
+</div>
+</div>
+<!-- Detailed Transactions Table -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-xl mb-space-xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-md px-space-lg">Transaction &amp; Razorpay Ref</th>
+<th class="py-space-md px-space-md">Customer</th>
+<th class="py-space-md px-space-md">Plan / Description</th>
+<th class="py-space-md px-space-md">Amount</th>
+<th class="py-space-md px-space-md">Method &amp; Provider</th>
+<th class="py-space-md px-space-md">Timestamp</th>
+<th class="py-space-md px-space-md">Status</th>
+<th class="py-space-md px-space-lg text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest/20 font-body-md text-body-md">
+<!-- Row 1: High tier UPI Success -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                  TXN_9948201
+                  <button class="opacity-0 group-hover:opacity-100 text-on-surface-variant hover:text-primary transition-opacity" title="Copy Transaction ID">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="font-caption text-caption text-primary flex items-center gap-1 mt-0.5">
+<span class="font-mono">pay_Rzp984210Aura</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm font-bold text-on-surface">
+                    DA
+                  </div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Devon Archer</div>
+<div class="font-caption text-caption text-on-surface-variant">devon.archer@nexus.in</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface font-medium">Annual Apex Membership</div>
+<div class="font-caption text-caption text-on-surface-variant">Access: Metropolis Flagship</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">₹18,999</div>
+<div class="font-caption text-caption text-on-surface-variant/70">Incl. 18% GST (₹2,898)</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">qr_code_2</span>
+<span class="font-medium">Razorpay UPI • GPay</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant">devon@okhdfcbank</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">Today, 14:28 IST</div>
+<div class="font-caption text-caption text-on-surface-variant">Ref: 240502849102</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-surface-container-highest text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                  Settled (T+1)
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="View Tax Invoice">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="Download PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="Sync Status">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Monthly Base + Card Success -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                  TXN_9948199
+                  <button class="opacity-0 group-hover:opacity-100 text-on-surface-variant hover:text-primary transition-opacity" title="Copy Transaction ID">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="font-caption text-caption text-primary flex items-center gap-1 mt-0.5">
+<span class="font-mono">pay_Rzp984188Visa</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm font-bold text-on-surface">
+                    RM
+                  </div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Rhea Mehra</div>
+<div class="font-caption text-caption text-on-surface-variant">rhea.m@gmail.com</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface font-medium">Monthly Core Recurring</div>
+<div class="font-caption text-caption text-on-surface-variant">Auto-Debit Mandate</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">₹4,499</div>
+<div class="font-caption text-caption text-on-surface-variant/70">Incl. 18% GST (₹686)</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary">credit_card</span>
+<span class="font-medium">ICICI Visa Card • 4091</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant">Domestic Recurring Token</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">Today, 12:11 IST</div>
+<div class="font-caption text-caption text-on-surface-variant">Ref: 771920481230</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-surface-container-highest text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                  Settled (T+1)
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="View Tax Invoice">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="Download PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="Sync Status">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Personal Training Pack + NetBanking Success -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                  TXN_9948194
+                  <button class="opacity-0 group-hover:opacity-100 text-on-surface-variant hover:text-primary transition-opacity" title="Copy Transaction ID">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="font-caption text-caption text-primary flex items-center gap-1 mt-0.5">
+<span class="font-mono">pay_Rzp984090Hdfc</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm font-bold text-on-surface">
+                    SK
+                  </div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Sameer Kapoor</div>
+<div class="font-caption text-caption text-on-surface-variant">s.kapoor@techcorp.io</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface font-medium">PT Pack (10 Sessions)</div>
+<div class="font-caption text-caption text-on-surface-variant">Trainer: Elena Rostova</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">₹12,500</div>
+<div class="font-caption text-caption text-on-surface-variant/70">Incl. 18% GST (₹1,906)</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary">account_balance</span>
+<span class="font-medium">HDFC NetBanking</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant">Retail Gateway Direct</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">Today, 09:44 IST</div>
+<div class="font-caption text-caption text-on-surface-variant">Ref: HDFC99014521</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-surface-container-highest text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                  Settled (T+1)
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="View Tax Invoice">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="Download PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="Sync Status">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Failed / Declined Transaction -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                  TXN_9948175
+                  <button class="opacity-0 group-hover:opacity-100 text-on-surface-variant hover:text-primary transition-opacity" title="Copy Transaction ID">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="font-caption text-caption text-error flex items-center gap-1 mt-0.5">
+<span class="font-mono">pay_Rzp983999Fail</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm font-bold text-on-surface">
+                    AK
+                  </div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Aravind Krishna</div>
+<div class="font-caption text-caption text-on-surface-variant">aravind.k@outlook.com</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface font-medium">Six Month Season Pass</div>
+<div class="font-caption text-caption text-error">Bank Auth Timeout (OTP)</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-headline-sm text-headline-sm text-on-surface-variant font-bold line-through">₹9,499</div>
+<div class="font-caption text-caption text-error">Charge not captured</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary">credit_card</span>
+<span class="font-medium">Mastercard • 8102</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant">3DS Challenge Failed</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">Yesterday, 22:15 IST</div>
+<div class="font-caption text-caption text-on-surface-variant">Code: ERR_GATEWAY_TIMEOUT</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Declined / Timed Out
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container text-error hover:bg-error-container hover:text-on-error-container font-label-sm text-label-sm transition-colors" title="Resend Payment Link">
+                    Retry Link
+                  </button>
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="Audit Log">
+<span class="material-symbols-outlined text-[18px]">bug_report</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Pending Verification -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                  TXN_9948160
+                  <button class="opacity-0 group-hover:opacity-100 text-on-surface-variant hover:text-primary transition-opacity" title="Copy Transaction ID">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="font-caption text-caption text-tertiary flex items-center gap-1 mt-0.5">
+<span class="font-mono">pay_Rzp983802Pend</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm font-bold text-on-surface">
+                    TL
+                  </div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Tanya Lewis</div>
+<div class="font-caption text-caption text-on-surface-variant">tanya.lewis@design.co</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface font-medium">Hydro &amp; Cryo Therapy Add-on</div>
+<div class="font-caption text-caption text-tertiary">UPI Intent Awaiting Callback</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">₹2,499</div>
+<div class="font-caption text-caption text-on-surface-variant/70">Incl. 18% GST (₹381)</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-tertiary">phone_android</span>
+<span class="font-medium">UPI / Cred Pay</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant">VPA: 9840291820@ptsbi</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">Yesterday, 19:04 IST</div>
+<div class="font-caption text-caption text-on-surface-variant">Webhook Sync Delayed</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-surface-container text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                  Processing
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface hover:bg-surface-bright font-label-sm text-label-sm transition-colors">
+                    Check Status
+                  </button>
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="Force Sync">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Refunded Transaction -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                  TXN_9948092
+                  <button class="opacity-0 group-hover:opacity-100 text-on-surface-variant hover:text-primary transition-opacity" title="Copy Transaction ID">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<div class="font-caption text-caption text-secondary flex items-center gap-1 mt-0.5">
+<span class="font-mono">rfnd_Rzp982001Aura</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm font-bold text-on-surface">
+                    NP
+                  </div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Nikhil Parekh</div>
+<div class="font-caption text-caption text-on-surface-variant">nikhil.p@gmail.com</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface font-medium">Monthly Core Recurring</div>
+<div class="font-caption text-caption text-secondary">Accidental Duplicate Charge</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-headline-sm text-headline-sm text-secondary font-bold">-₹4,499</div>
+<div class="font-caption text-caption text-secondary">Full Refund Processed</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary">account_balance_wallet</span>
+<span class="font-medium">Paytm Wallet</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant">Refund to Source Node</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">28 Oct, 11:20 IST</div>
+<div class="font-caption text-caption text-on-surface-variant">ARN: 98127391029</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-surface-container text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Refunded
+                </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="View Credit Note">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-bright text-on-surface-variant hover:text-on-surface" title="Download">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-space-md bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="font-caption text-caption text-on-surface-variant">
+          Showing <span class="font-semibold text-on-surface">1 – 6</span> of <span class="font-semibold text-on-surface">342</span> total transactions
+        </div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md disabled:opacity-40" disabled="">
+            Previous
+          </button>
+<button class="w-7 h-7 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-bold flex items-center justify-center">
+            1
+          </button>
+<button class="w-7 h-7 rounded bg-surface-container-low text-on-surface hover:bg-surface-container-highest font-label-sm text-label-sm flex items-center justify-center">
+            2
+          </button>
+<button class="w-7 h-7 rounded bg-surface-container-low text-on-surface hover:bg-surface-container-highest font-label-sm text-label-sm flex items-center justify-center">
+            3
+          </button>
+<span class="text-on-surface-variant px-1 font-caption text-caption">…</span>
+<button class="w-7 h-7 rounded bg-surface-container-low text-on-surface hover:bg-surface-container-highest font-label-sm text-label-sm flex items-center justify-center">
+            35
+          </button>
+<button class="px-space-md py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md">
+            Next
+          </button>
+</div>
+</div>
+</div>
+<!-- Bottom Telemetry & Settlement Distribution Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Razorpay Webhook Health Monitor -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Gateway Telemetry</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+              Operational
+            </span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface font-semibold mb-1">Razorpay Core API Link</div>
+<p class="font-caption text-caption text-on-surface-variant">
+            Live webhook ingress stream for automated invoice generation and subscription access provisioning.
+          </p>
+</div>
+<div class="mt-space-lg space-y-space-sm pt-space-md border-t border-surface-container-highest/30">
+<div class="flex items-center justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Webhook Delivery Rate</span>
+<span class="font-mono text-on-surface font-semibold">100.0% (1,492 / 1,492)</span>
+</div>
+<div class="flex items-center justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Endpoint Roundtrip Latency</span>
+<span class="font-mono text-primary font-semibold">142ms ± 8ms</span>
+</div>
+<div class="flex items-center justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Active Edge Cluster</span>
+<span class="font-mono text-on-surface font-semibold">aws-ap-south-1 (BLR-01)</span>
+</div>
+</div>
+</div>
+<!-- Payment Method Distribution Breakdown -->
+<div class="lg:col-span-2 bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Ingestion Mix</span>
+<span class="font-caption text-caption text-on-surface-variant">Period: 30D Aggregate</span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface font-semibold mb-space-md">Method Channel Volume Breakdown</div>
+<!-- Segmented Output Bar -->
+<div class="h-4 w-full bg-surface-container-highest rounded-full overflow-hidden flex gap-0.5 p-0.5">
+<div class="bg-primary-container h-full rounded-l-full" style="width: 58%;" title="UPI: 58%"></div>
+<div class="bg-secondary-fixed h-full" style="width: 32%;" title="Cards: 32%"></div>
+<div class="bg-tertiary-container h-full" style="width: 8%;" title="NetBanking: 8%"></div>
+<div class="bg-surface-bright h-full rounded-r-full" style="width: 2%;" title="Wallets: 2%"></div>
+</div>
+</div>
+<!-- Distribution Legend -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md mt-space-lg pt-space-md border-t border-surface-container-highest/30">
+<div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+<span>UPI / QR</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">58%</div>
+<div class="font-caption text-caption text-on-surface-variant">₹2,79,850</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary-fixed"></span>
+<span>Credit &amp; Debit</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">32%</div>
+<div class="font-caption text-caption text-on-surface-variant">₹1,54,400</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary-container"></span>
+<span>NetBanking</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">8%</div>
+<div class="font-caption text-caption text-on-surface-variant">₹38,600</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-surface-bright"></span>
+<span>Wallets &amp; Other</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">2%</div>
+<div class="font-caption text-caption text-on-surface-variant">₹9,650</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

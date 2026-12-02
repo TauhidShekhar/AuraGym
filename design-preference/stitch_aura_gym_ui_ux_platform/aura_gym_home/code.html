@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "background": "#131313",
+          "on-surface": "#e5e2e1",
+          "secondary-fixed": "#e4e2e1",
+          "surface-bright": "#3a3939",
+          "on-tertiary-fixed-variant": "#930012",
+          "on-surface-variant": "#e4beb9",
+          "surface-container-lowest": "#0e0e0e",
+          "tertiary-container": "#ff5450",
+          "primary-fixed": "#ffdad6",
+          "on-primary-fixed": "#410002",
+          "surface-variant": "#353534",
+          "on-primary-fixed-variant": "#93000d",
+          "inverse-surface": "#e5e2e1",
+          "inverse-on-surface": "#313030",
+          "tertiary": "#ffb3ad",
+          "surface-dim": "#131313",
+          "on-secondary-fixed": "#1b1c1c",
+          "on-tertiary-container": "#5c0007",
+          "primary-fixed-dim": "#ffb4ac",
+          "secondary-container": "#474746",
+          "primary": "#ffb4ac",
+          "on-error-container": "#ffdad6",
+          "tertiary-fixed-dim": "#ffb3ad",
+          "inverse-primary": "#bb171c",
+          "outline": "#ab8985",
+          "surface-container-high": "#2a2a2a",
+          "on-background": "#e5e2e1",
+          "tertiary-fixed": "#ffdad7",
+          "surface-container": "#201f1f",
+          "error-container": "#93000a",
+          "on-tertiary": "#68000a",
+          "secondary-fixed-dim": "#c8c6c5",
+          "on-error": "#690005",
+          "secondary": "#c8c6c5",
+          "on-secondary-container": "#b7b5b4",
+          "on-tertiary-fixed": "#410004",
+          "on-primary-container": "#5c0005",
+          "outline-variant": "#5b403d",
+          "primary-container": "#ff544c",
+          "on-secondary-fixed-variant": "#474746",
+          "on-primary": "#690006",
+          "surface-tint": "#ffb4ac",
+          "error": "#ffb4ab",
+          "surface-container-highest": "#353534",
+          "surface": "#131313",
+          "on-secondary": "#303030",
+          "surface-container-low": "#1c1b1b"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xs": "0.25rem",
+          "margin-mobile": "1.25rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "gutter-mobile": "1rem",
+          "gutter": "1.5rem",
+          "margin": "3rem"
+        },
+        "fontFamily": {
+          "display": ["Manrope"],
+          "headline-lg-mobile": ["Manrope"],
+          "headline-sm": ["Manrope"],
+          "label-md": ["Inter"],
+          "body-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "title-md": ["Inter"],
+          "display-mobile": ["Manrope"],
+          "headline-lg": ["Manrope"],
+          "title-lg": ["Inter"],
+          "label-sm": ["Inter"],
+          "caption": ["Inter"],
+          "headline-md": ["Manrope"]
+        },
+        "fontSize": {
+          "display": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "headline-sm": ["20px", {"lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "title-md": ["16px", {"lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "600"}],
+          "display-mobile": ["40px", {"lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "800"}],
+          "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "title-lg": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+          "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+          "caption": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-surface-container-highest"><div class="h-20 w-full px-gutter md:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-shrink-0"><img alt="Aura Gym Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCQOJX4ZMk1oWwOJh6CNx5xN-5TKX5qWs6_6LmFDKgRqhcfua9XRWis9Ggm-0b-3DdrcnElx-ndau-1HSJnfDOzxKTJnkckyuBshdf4tz8_eu289lGWz5CyDFMhYgwWDlqMkIxC8nLXfIMPfhV1HD-xjUVCSy7MrRyPRClDwzkU8sKhrbrfTroU310OGKP0Cs6bYiqC-Vmjpq8IVCnJfP9Lwuf-gRPqNaHl3s2rtdfDKg"/><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface hidden sm:inline-block">AURA</span></div><nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="text-on-surface border-b-2 border-primary-container font-title-md"><a aria-current="page" class="uppercase tracking-wider transition-colors py-space-xs text-on-surface border-b-2 border-primary-container font-title-md" data-path="home" href="#">Home</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="about" href="#">About</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="services" href="#">Services</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="membership-plans" href="#">Membership Plans</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="trainers" href="#">Trainers</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="contact" href="#">Contact</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="faq" href="#">FAQ</a></nav><div class="flex items-center gap-space-md flex-shrink-0"><a class="hidden md:inline-flex items-center font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="member-portal" href="#">Portal</a><a class="hidden sm:inline-flex items-center px-space-md py-space-xs rounded font-label-md text-label-md uppercase tracking-wider text-on-surface border border-surface-container-highest hover:bg-surface-container-high transition-colors" data-path="login" href="#">Login</a><a class="inline-flex items-center px-space-lg py-space-xs rounded bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider hover:bg-tertiary-container transition-all shadow-[0_0_16px_rgba(255,84,76,0.35)]" data-path="join-now" href="#">Join Now</a><div class="flex items-center pl-space-xs border-l border-surface-container-highest"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-surface-container-highest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd0vqAFwp3hlB37FlFP-sO6b5FjOzrs7wOmGR4GZmNQCRPJ1sUNFc9_qAIHIVvzbjjRqbd7KJ4hTMMCEavI61R6pp19hGoMuXqhkubh-Xk-S7lZRKkiRPcDW-socJptMj9tjJ7Fr4zwSIn7TM_DNunpQcAqAy_gv2wHc5FpcFcQRdsUEj0uGYZlPd0uG3CZoROOMTCcViL2GU-FFTcmGnHbfbklHdqD15qYu81lwu3"/></div></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="relative w-full min-h-[92vh] flex items-center justify-center -mt-20 pt-24 overflow-hidden bg-surface-container-lowest">
+<!-- Cinematic Dark Gym Background -->
+<div class="absolute inset-0 z-0 bg-cover bg-center scale-105 transform animate-pulse duration-1000" data-alt="Dark luxury athletic gym floor interior with dim overhead spotlighting, matte black iron grip dumbbells rack with red neon underglow lighting, heavy duty squat power cages, and athletes training with chalk and high focus in deep dramatic charcoal atmosphere" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAjZZ6Pk-bd49QdPv8Cl_RExEhTH1UVbtPoBAEh-axs9TzLio7VmxqWaCbAMw1A4u9VdqDCCx_eMGAgHAA9wGOkpqxoHTxIgEN-rCNV7MiFp3-Z5YoJ_deBxO0HPXthXO6nC0Fi6qyhnpl_ORYKx4s4EC16d6brHpYtjfSzsTUArzTYRGjyrbhA8JxoRpATZacL83xybyXgGvbXb0dQuZAAgWGJ18xPm7QXWoyPcof')">
+<!-- Dark Atmospheric Gradient Scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/50"></div>
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-container/10 via-transparent to-background/90"></div>
+</div>
+<div class="relative z-10 w-full max-w-[1440px] px-gutter md:px-margin py-space-xl flex flex-col items-center text-center">
+<!-- Live Facility Telemetry Pill -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container/80 backdrop-blur-md mb-space-lg shadow-[0_0_20px_rgba(255,84,76,0.15)]">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="w-2 h-2 -ml-3 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface">Open 24/7 • State-of-the-Art Strength Floor &amp; Biometrics</span>
+</div>
+<!-- Main Headline -->
+<h1 class="font-display text-display uppercase tracking-tight text-on-surface max-w-5xl mb-space-sm">
+        BUILD YOUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary-container to-tertiary-container">STRONGER SELF</span>
+</h1>
+<!-- Subheadline -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl">
+        Train harder. Stay consistent. Transform your lifestyle with precision-engineered strength equipment, biomechanical analysis, and elite coach-led conditioning.
+      </p>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row items-center gap-space-md w-full sm:w-auto">
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-space-xl py-3.5 rounded bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider hover:bg-tertiary-container transition-all shadow-[0_0_24px_rgba(255,84,76,0.4)] hover:shadow-[0_0_32px_rgba(255,84,76,0.6)]" href="#membership">
+          Explore Memberships
+          <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-space-xl py-3.5 rounded bg-surface-container-high text-on-surface font-label-md text-label-md uppercase tracking-wider hover:bg-surface-bright transition-all shadow-md" href="#contact-tour">
+          Start Your Journey
+        </a>
+</div>
+<!-- Live Facility Quick Bar -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md w-full max-w-4xl mt-space-xl pt-space-lg">
+<div class="flex flex-col items-center justify-center p-space-md rounded bg-surface-container/60 backdrop-blur-sm">
+<span class="font-headline-md text-headline-md text-on-surface font-display">18,500</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Sq. Ft. Floor</span>
+</div>
+<div class="flex flex-col items-center justify-center p-space-md rounded bg-surface-container/60 backdrop-blur-sm">
+<span class="font-headline-md text-headline-md text-primary font-display">100%</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Olympic Standard</span>
+</div>
+<div class="flex flex-col items-center justify-center p-space-md rounded bg-surface-container/60 backdrop-blur-sm">
+<span class="font-headline-md text-headline-md text-on-surface font-display">14+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Master Coaches</span>
+</div>
+<div class="flex flex-col items-center justify-center p-space-md rounded bg-surface-container/60 backdrop-blur-sm">
+<span class="font-headline-md text-headline-md text-on-surface font-display">24/7</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Smart Access</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 1: WHY AURA GYM -->
+<section class="w-full max-w-[1440px] mx-auto px-gutter md:px-margin py-space-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2.5 h-0.5 bg-primary-container"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Engineered Superiority</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface">WHY ATHLETES CHOOSE AURA</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-space-sm md:mt-0">
+        Every square inch is designed with biomechanical focus to strip away distractions and elevate personal physical limits.
+      </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container p-space-lg rounded flex flex-col justify-between group hover:bg-surface-container-high transition-all shadow-md">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-primary-container mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">fitness_center</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface uppercase mb-space-xs font-display">Olympic Grade Equipment</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Calibrated steel plates, competition-spec power racks, Eleiko bars, and custom pin-selected biomechanical strength machinery.</p>
+</div>
+<div class="pt-space-md mt-space-md flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase">
+<span>Zero Compromise</span>
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container p-space-lg rounded flex flex-col justify-between group hover:bg-surface-container-high transition-all shadow-md">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-primary-container mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">sports_martial_arts</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface uppercase mb-space-xs font-display">Elite Certified Coaches</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">CSCS and NSCA-credentialed physical performance mentors with proven track records in powerlifting, hypertrophy, and rehabilitation.</p>
+</div>
+<div class="pt-space-md mt-space-md flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase">
+<span>Tier-1 Guidance</span>
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container p-space-lg rounded flex flex-col justify-between group hover:bg-surface-container-high transition-all shadow-md">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-primary-container mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">monitor_heart</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface uppercase mb-space-xs font-display">Biometrics &amp; App Sync</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">InBody 770 composition scans synchronized directly into our native smartphone app for precise workload and heart-zone logging.</p>
+</div>
+<div class="pt-space-md mt-space-md flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase">
+<span>Quantified Gains</span>
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container p-space-lg rounded flex flex-col justify-between group hover:bg-surface-container-high transition-all shadow-md">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-primary-container mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">cleaning_services</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface uppercase mb-space-xs font-display">Pristine Atmosphere</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Hospital-grade HEPA air exchange protocols, constant sanitary wiping cycles, ambient dark architectural mood, and zero gym overcrowding.</p>
+</div>
+<div class="pt-space-md mt-space-md flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase">
+<span>Continuous Sanitization</span>
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: ABOUT AURA GYM SPLIT EDITORIAL -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1440px] mx-auto px-gutter md:px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<!-- Visual Column -->
+<div class="lg:col-span-6 relative">
+<div class="relative w-full h-[460px] rounded overflow-hidden shadow-2xl bg-surface-container">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Muscular male and female athletes training together with barbell deadlifts in a gritty industrial dark gym with exposed red brick walls and glowing neon accents" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAztJVzvOWLaOX3MoUMmdkXMHxe4okokRLlMAjI1QaekMS18VoXS6LEExgSAlkqscDLHoCTkwiTlspw9YfnMmepFCr1sEmEcgwOhpDPkmWM6lyE_2TvNHI53RJQQ9k5SGN4gQEvihKVvnJ3kop-3HqGb1_gjODzGbxJcwhQhiObOzubgex7wzF3J00XiThsfzm6DfxBzXEMcFM5NKTJU0qWjPocTcTKbyV6xtpShXOk')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 p-space-md rounded bg-surface-container-highest/90 backdrop-blur-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Aura Physical Standards</span>
+<p class="font-title-md text-title-md text-on-surface">Architectural Fitness &amp; Human Potential</p>
+</div>
+<div class="h-10 w-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-display font-bold text-headline-sm">
+                  Δ
+                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Copy Column -->
+<div class="lg:col-span-6 space-y-space-md">
+<div class="flex items-center gap-2">
+<span class="w-3 h-0.5 bg-primary-container"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Our Philosophy</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface">
+            NOT JUST A WORKOUT. <br/><span class="text-primary-fixed">A RECALIBRATION OF WILL.</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Aura was founded on a singular conviction: generic commercial gyms have diluted the transformative power of rigorous resistance training. We eliminated the gimmicks and replaced them with heavy cold steel, structured progressive overload, and intelligent metabolic recovery.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Whether your objective is crushing raw barbell PRs, lowering biological body fat, or maintaining functional resilience for life, our facility acts as an uncompromising sanctuary for your discipline.
+          </p>
+<div class="grid grid-cols-2 gap-space-md pt-space-sm">
+<div class="bg-surface-container p-space-md rounded">
+<span class="font-display text-headline-md text-primary font-bold">1:6</span>
+<p class="font-label-md text-label-md uppercase text-on-surface mt-1">Coach-to-Member Ratio</p>
+<p class="font-caption text-caption text-outline">Hands-on movement screening</p>
+</div>
+<div class="bg-surface-container p-space-md rounded">
+<span class="font-display text-headline-md text-on-surface font-bold">&lt; 65</span>
+<p class="font-label-md text-label-md uppercase text-on-surface mt-1">Decibel Sound Engineered</p>
+<p class="font-caption text-caption text-outline">No chaotic loud gym noise</p>
+</div>
+</div>
+<div class="pt-space-sm">
+<a class="inline-flex items-center gap-2 font-label-md text-label-md uppercase tracking-wider text-primary hover:text-on-surface transition-colors" href="#schedule-tour">
+<span>Read Our Full Facility Manifesto</span>
+<span class="material-symbols-outlined text-[18px]">east</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: GYM FACILITIES & ZONES -->
+<section class="w-full max-w-[1440px] mx-auto px-gutter md:px-margin py-space-xl">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Purpose-Built Layout</span>
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface mt-1">FACILITY ZONES</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+        Four dedicated specialized sectors engineered for frictionless transition across strength, intensity, and active recovery.
+      </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Zone 1 -->
+<div class="relative group h-96 rounded overflow-hidden bg-surface-container shadow-lg flex flex-col justify-end p-space-md">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Heavy strength zone in dark gym featuring heavy black power cages, cast iron barbell plates, and rubber mat flooring under dim moody lights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0mcClU1Vw1fhmd5ASnrlGo9Vzm2UcWLF-6AzUGBDs_bBQAqJIkkUlhBMdFyI8v3p9HF48GpJCDWkL24eEtKGxneQ5TNO3a6_JEY9g4zvb-08duM3AlZEFU6ANyAagtY2dKaC6xRifh0V86EWBi_CbRAY65HgPfGcdIpHLlN_sFGQ4FuTofUrC6Bm5Qp90WPRCUuRnMAEISdS46R6CBUvaU6XWYmcvyVq3xeUXfAuW')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="relative z-10">
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase">Zone 01</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface mt-2 font-display">Heavy Strength Floor</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">8 dedicated deadlift platforms, monolifts, and calibrated Olympic bumper weight plates up to 500kg.</p>
+</div>
+</div>
+<!-- Zone 2 -->
+<div class="relative group h-96 rounded overflow-hidden bg-surface-container shadow-lg flex flex-col justify-end p-space-md">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Aerobic conditioning cardio deck with curved woodway treadmills, assault air bikes, and rowing ergometers lined neatly under low key atmospheric lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkQ_tvYmPUuaG3l238XHA_krTTIK3qz21VwjHCY9UqFIFmLYiNAC9G5m1ecRoS3EaalOJ-U-yYZ0lgSRxJdp7J2lRHXDNA-R4NaJmBcQelU_nc2CHnDVVJkLo5X8l9wIBoWL6fCFAdWVV47iNLb-J2c4vG1nMm3XTJF1jLXz1L_bkFuhnfRKKW2SfaZXUsPT6GvrVOakHYoVpvl5bAJcYrAdzVbMbmZWP1wVVLLtvs')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="relative z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase">Zone 02</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface mt-2 font-display">Cardio &amp; Conditioning Deck</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">Curved manual treadmills, Concept2 RowErgs, SkiErgs, and Echo air bikes with real-time watt monitors.</p>
+</div>
+</div>
+<!-- Zone 3 -->
+<div class="relative group h-96 rounded overflow-hidden bg-surface-container shadow-lg flex flex-col justify-end p-space-md">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Functional turf arena with indoor green astroturf track, weighted sleds, kettlebells, and plyometric jump boxes in a warehouse gym style" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD057ESR529q4R-HX2NETYbGPP628Bf6XDdrxZ4GClS1SsexNF1dBCPTodyf9xoxildhwtISw4qEgXVQCBOvc9kpiXd4juVN8i9fHo3GHomwgv7SrYOfG5Xbvfu5X7Nn0t6OVY2R_c4AWXcNOpAkzAahka1qHtvLLJ7FuBNFgtOOPRmDfJksivpHzMO-Guw0M63JIGdIdBgCSJl38T4W0wyarh_ntlv_8N0-1mq6AVK')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="relative z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase">Zone 03</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface mt-2 font-display">Functional Turf Arena</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">40-meter sprint turf, tank sleds, heavy tire flips, battle ropes, and competition kettlebells.</p>
+</div>
+</div>
+<!-- Zone 4 -->
+<div class="relative group h-96 rounded overflow-hidden bg-surface-container shadow-lg flex flex-col justify-end p-space-md">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Dark luxury recovery lounge with cedar dry Finnish sauna, cold plunge ice bath steel tub, and dim red therapy mood lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD6349pOFcRzkgvAyyGczjuqzfAkxJK430K0hEL5niGmTl3G_3Hrq-URLXX1nsHSxXipwhM3eiH-i_NRdSVtGFODJoSQpHhzAr7z4IyrbX54sTXCss7VbVUZSCZYfa37o-pihYagZSUAphnUr7e_b_bmxuLxdR5zcRiZ7SXqZjDLtDAfHscOnTKqZaa3zz-8Z3aoNemejorqwT9mCURzO-r4T1IjYHz2m3kWbjqUeTg')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="relative z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase">Zone 04</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface mt-2 font-display">Recovery &amp; Sauna Hub</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">Finnish cedar dry saunas, sub-50°F cold plunge pools, infrared light therapy, and pneumatic compression boots.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: SIGNATURE TRAINING PROGRAMS -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1440px] mx-auto px-gutter md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Curriculum</span>
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface mt-1">SIGNATURE TRAINING PROTOCOLS</h2>
+</div>
+<span class="font-caption text-caption text-on-surface-variant mt-2 md:mt-0 uppercase tracking-widest">
+          Periodized • Science Backed • Measurable
+        </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<!-- Program 1 -->
+<div class="bg-surface-container p-space-lg rounded hover:bg-surface-container-high transition-colors shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm uppercase px-2 py-1 rounded bg-surface-container-highest text-on-surface">Strength</span>
+<span class="text-primary font-caption text-caption uppercase font-semibold">4 Days / Wk</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface uppercase mb-space-xs font-display">Strength &amp; Hypertrophy</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">Calculated mechanical tension protocols designed for dense muscular hypertrophy and structural bone density.</p>
+<div class="space-y-1.5 mb-space-md">
+<div class="flex items-center text-on-surface-variant text-caption">
+<span class="material-symbols-outlined text-[16px] text-primary mr-2">arrow_right</span>
+                Compound lift progression
+              </div>
+<div class="flex items-center text-on-surface-variant text-caption">
+<span class="material-symbols-outlined text-[16px] text-primary mr-2">arrow_right</span>
+                RPE &amp; RIR auto-regulation
+              </div>
+</div>
+</div>
+<!-- Intensity Zone Indicator -->
+<div class="pt-space-md border-t-0">
+<div class="flex justify-between text-label-sm mb-1 text-on-surface-variant">
+<span>Target Output</span>
+<span class="text-primary-container font-bold">Zone 4 (85%)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="w-4/5 h-full bg-primary-container"></div>
+</div>
+</div>
+</div>
+<!-- Program 2 -->
+<div class="bg-surface-container p-space-lg rounded hover:bg-surface-container-high transition-colors shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm uppercase px-2 py-1 rounded bg-surface-container-highest text-on-surface">Conditioning</span>
+<span class="text-primary font-caption text-caption uppercase font-semibold">3 Days / Wk</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface uppercase mb-space-xs font-display">High-Intensity Conditioning</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">Metabolic circuits demanding anaerobic threshold capacity, lactic acid tolerance, and explosive work volume.</p>
+<div class="space-y-1.5 mb-space-md">
+<div class="flex items-center text-on-surface-variant text-caption">
+<span class="material-symbols-outlined text-[16px] text-primary mr-2">arrow_right</span>
+                Heart-rate telemetry tracked
+              </div>
+<div class="flex items-center text-on-surface-variant text-caption">
+<span class="material-symbols-outlined text-[16px] text-primary mr-2">arrow_right</span>
+                Rapid VO2 max expansion
+              </div>
+</div>
+</div>
+<div class="pt-space-md">
+<div class="flex justify-between text-label-sm mb-1 text-on-surface-variant">
+<span>Target Output</span>
+<span class="text-primary-container font-bold">Zone 5 (95%)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="w-[95%] h-full bg-primary-container"></div>
+</div>
+</div>
+</div>
+<!-- Program 3 -->
+<div class="bg-surface-container p-space-lg rounded hover:bg-surface-container-high transition-colors shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm uppercase px-2 py-1 rounded bg-surface-container-highest text-on-surface">Agility</span>
+<span class="text-primary font-caption text-caption uppercase font-semibold">5 Days / Wk</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface uppercase mb-space-xs font-display">Athletic Performance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">Multi-planar speed, rotational power transfer, deceleration control, and reactive sprint mechanics.</p>
+<div class="space-y-1.5 mb-space-md">
+<div class="flex items-center text-on-surface-variant text-caption">
+<span class="material-symbols-outlined text-[16px] text-primary mr-2">arrow_right</span>
+                Plyometric force absorption
+              </div>
+<div class="flex items-center text-on-surface-variant text-caption">
+<span class="material-symbols-outlined text-[16px] text-primary mr-2">arrow_right</span>
+                Joint durability &amp; tendon loading
+              </div>
+</div>
+</div>
+<div class="pt-space-md">
+<div class="flex justify-between text-label-sm mb-1 text-on-surface-variant">
+<span>Target Output</span>
+<span class="text-primary-container font-bold">Zone 4 (80%)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="w-4/5 h-full bg-primary-container"></div>
+</div>
+</div>
+</div>
+<!-- Program 4 -->
+<div class="bg-surface-container p-space-lg rounded hover:bg-surface-container-high transition-colors shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm uppercase px-2 py-1 rounded bg-primary-container text-on-primary-container">Bespoke</span>
+<span class="text-primary font-caption text-caption uppercase font-semibold">Custom</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface uppercase mb-space-xs font-display">1-on-1 Master Coaching</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">Tailored individualized periodization with dedicated nutrition tracking, mobility drills, and weekly accountability.</p>
+<div class="space-y-1.5 mb-space-md">
+<div class="flex items-center text-on-surface-variant text-caption">
+<span class="material-symbols-outlined text-[16px] text-primary mr-2">arrow_right</span>
+                Dedicated coach assigned
+              </div>
+<div class="flex items-center text-on-surface-variant text-caption">
+<span class="material-symbols-outlined text-[16px] text-primary mr-2">arrow_right</span>
+                Comprehensive body composition
+              </div>
+</div>
+</div>
+<div class="pt-space-md">
+<div class="flex justify-between text-label-sm mb-1 text-on-surface-variant">
+<span>Target Output</span>
+<span class="text-primary-container font-bold">Personalized</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="w-full h-full bg-gradient-to-r from-secondary to-primary-container"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: MEMBERSHIP PLANS PREVIEW -->
+<section class="w-full max-w-[1440px] mx-auto px-gutter md:px-margin py-space-xl" id="membership">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Transparent Access</span>
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface mt-1">MEMBERSHIP TIERS</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+        Zero hidden initiation fees. Straightforward commitments for athletes committed to consistent results.
+      </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg items-stretch">
+<!-- Tier 1: Monthly Plan -->
+<div class="bg-surface-container p-space-lg rounded flex flex-col justify-between shadow-lg">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-title-lg text-title-lg uppercase text-on-surface font-display">Monthly Base</h3>
+<span class="font-label-sm text-label-sm uppercase px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">Flexible</span>
+</div>
+<div class="my-space-md">
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-on-surface">₹999</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ month</span>
+</div>
+<span class="font-caption text-caption text-outline">Billed every 30 days. Cancel anytime.</span>
+</div>
+<div class="space-y-space-sm py-space-md border-t border-surface-container-highest">
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Full 24/7 Strength Floor Access</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Locker &amp; Luxury Rain Showers</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Aura Mobile Tracking App</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-outline">
+<span class="material-symbols-outlined text-[18px]">close</span>
+<span>Sauna &amp; Cold Plunge (Pass required)</span>
+</div>
+</div>
+</div>
+<a class="w-full mt-space-lg py-space-sm rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md uppercase tracking-wider text-center transition-colors" href="#join-monthly">
+          Select Monthly
+        </a>
+</div>
+<!-- Tier 2: 6 Months (POPULAR FEATURED) -->
+<div class="relative bg-surface-container-high p-space-lg rounded flex flex-col justify-between shadow-[0_0_32px_rgba(255,84,76,0.25)] -mt-2 md:-mt-4">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-space-md py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase tracking-widest shadow-md">
+          Most Popular
+        </div>
+<div>
+<div class="flex items-center justify-between mb-space-sm pt-2">
+<h3 class="font-title-lg text-title-lg uppercase text-primary font-display">Six Months</h3>
+<span class="font-label-sm text-label-sm uppercase px-2 py-0.5 rounded bg-primary/20 text-primary">Save 16%</span>
+</div>
+<div class="my-space-md">
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-on-surface">₹4,999</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 6 mo</span>
+</div>
+<span class="font-caption text-caption text-outline">Equivalent to ₹833/month</span>
+</div>
+<div class="space-y-space-sm py-space-md border-t border-surface-container-highest">
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Full 24/7 Strength Floor Access</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Locker &amp; Luxury Rain Showers</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Aura Mobile Tracking App</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Bi-weekly InBody 770 Scan Included</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Sauna &amp; Recovery Lounge 2x / Week</span>
+</div>
+</div>
+</div>
+<a class="w-full mt-space-lg py-3 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider text-center transition-all shadow-[0_0_16px_rgba(255,84,76,0.35)]" href="#join-six-months">
+          Join Now • 6 Months
+        </a>
+</div>
+<!-- Tier 3: Yearly Plan -->
+<div class="bg-surface-container p-space-lg rounded flex flex-col justify-between shadow-lg">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-title-lg text-title-lg uppercase text-on-surface font-display">Annual Apex</h3>
+<span class="font-label-sm text-label-sm uppercase px-2 py-0.5 rounded bg-surface-container-highest text-primary">Best Value</span>
+</div>
+<div class="my-space-md">
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-on-surface">₹8,999</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ year</span>
+</div>
+<span class="font-caption text-caption text-outline">Equivalent to ₹750/month (Save 25%)</span>
+</div>
+<div class="space-y-space-sm py-space-md border-t border-surface-container-highest">
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>All 24/7 Facilities &amp; Turf Access</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Unlimited Sauna &amp; Cold Plunge</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Monthly InBody Scan + Coach Consultation</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>2 Complimentary Guest Passes / Month</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">done</span>
+<span>Dedicated Member Locker</span>
+</div>
+</div>
+</div>
+<a class="w-full mt-space-lg py-space-sm rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md uppercase tracking-wider text-center transition-colors" href="#join-yearly">
+          Select Annual
+        </a>
+</div>
+</div>
+</section>
+<!-- SECTION 6: MASTER COACHES PREVIEW -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1440px] mx-auto px-gutter md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Faculty</span>
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface mt-1">ELITE COACHING STAFF</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mt-2 md:mt-0">
+          Directly certified experts who program with clinical precision to prevent injury and unlock elite strength.
+        </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Trainer 1 -->
+<div class="bg-surface-container rounded overflow-hidden shadow-md group">
+<div class="h-80 w-full overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Head strength coach male in athletic black sleeveless shirt with intense determined look in a dark gym environment" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCEwAwd653h1tAm0MClIUEtDdvClrLy2AhXFVPNCuMkSHNeUXsAi_PmZa-edaQJZeZ2yBnKqj0yQ31LxasYzLwXanR-bl8DWrvbCW63BIw1cFi9HqjFE_WTRWegW2mp5svYx7u60PUPEO3QktrIxuJxLC7RpOdWWaJdWzKVZoVdza_fRATXwWyv-fTsUaqmL4leuDM_OwY6bNFu20I2-ZeoRUzEg1vqtWbLK5Y4Ir-z')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+</div>
+<div class="p-space-lg -mt-6 relative z-10">
+<span class="font-label-sm text-label-sm uppercase text-primary">Head of Strength</span>
+<h3 class="font-title-lg text-title-lg uppercase text-on-surface font-display mt-0.5">Vikram Rathore</h3>
+<p class="font-caption text-caption text-outline mb-space-sm">CSCS • 9+ Years Coaching • Former National Powerlifter</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Specializes in biomechanical barbell mechanics, heavy lockout mastery, and neurological fatigue management.</p>
+</div>
+</div>
+<!-- Trainer 2 -->
+<div class="bg-surface-container rounded overflow-hidden shadow-md group">
+<div class="h-80 w-full overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Female Olympic lifting coach with athletic physique holding chalked hands ready to coach in a moody dark gym arena" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDR5xzqE7ood0tYzVVPez7s41HdS_ems-HJjZu18wXqMdHgApJmdMLUwSJP5WJ7mFsLw3vb3yYYDIVXfLjKCIimMrH8CcRBIogDolJkFozARvfLXxQ4ioO6ZnSheBlY34ypBhUF4mhYOBxiMuL504iGgYu4NZUixHJDJJKXDSXLHA32Y9SQc7lkmn1sGhUUu4EJBqai7q8qrGnCVrm3gBJatloKHq0iH8qGyQlFDdaj')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+</div>
+<div class="p-space-lg -mt-6 relative z-10">
+<span class="font-label-sm text-label-sm uppercase text-primary">Olympic Lifting &amp; Mobility</span>
+<h3 class="font-title-lg text-title-lg uppercase text-on-surface font-display mt-0.5">Elena Mercer</h3>
+<p class="font-caption text-caption text-outline mb-space-sm">USAW Level 2 • 7+ Years Coaching • Kinetic Mobility</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Pioneers triple-extension power mechanics, thoracic mobility, and rapid triple joint stabilization protocols.</p>
+</div>
+</div>
+<!-- Trainer 3 -->
+<div class="bg-surface-container rounded overflow-hidden shadow-md group">
+<div class="h-80 w-full overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Male sports performance nutritionist and athletic conditioning coach holding an electronic biometric tablet in a luxury gym setting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAq7Zzyfu4aRWoh6Y1skmM9VGcgTfZdAZbTN1CFD-RMXTljRWBn1xPLsnHEIpZpLqqzM2orADquaISYY5R4gD8Vmkrn_Rtkh29GaXTO8IRKcYMFMMTKhhw9LUZUlgKx1BE1wpgxAjY9hN_li8Apl0LkaIqpGEV2syMZzGm4xg2uoJOTY9wovLi5JK5ASJYi_uPVs5OGTD0cRWgNxbqaq9r0gPHpe_iBDK25Vf6_3fv5')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+</div>
+<div class="p-space-lg -mt-6 relative z-10">
+<span class="font-label-sm text-label-sm uppercase text-primary">Metabolic &amp; Nutrition Lead</span>
+<h3 class="font-title-lg text-title-lg uppercase text-on-surface font-display mt-0.5">Marcus Chen</h3>
+<p class="font-caption text-caption text-outline mb-space-sm">CISSN • MS Exercise Physiology • 8+ Years Coaching</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Expert in precision macronutrient periodization, metabolic conditioning, and biomarker-guided lean mass growth.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: TRANSFORMATION & VERIFIED REVIEWS -->
+<section class="w-full max-w-[1440px] mx-auto px-gutter md:px-margin py-space-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Real Data • Real Transformations</span>
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface mt-1">WHAT OUR ATHLETES SAY</h2>
+</div>
+<div class="flex items-center gap-1 text-primary mt-2 md:mt-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-title-md text-title-md text-on-surface ml-2">4.9 / 5.0 (420+ Members)</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Review 1 -->
+<div class="bg-surface-container p-space-lg rounded flex flex-col justify-between shadow-md">
+<div>
+<div class="flex items-center gap-1 text-primary-container mb-space-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic mb-space-md">
+            "I shifted to Aura after 4 years of crowded generic fitness chains. The difference is night and day. You never wait for a squat rack, the bars are razor sharp, and Coach Vikram's programming helped me add 40kg to my total in 6 months."
+          </p>
+</div>
+<div class="pt-space-md border-t border-surface-container-highest flex items-center justify-between">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Arjun Nair</p>
+<span class="font-caption text-caption text-primary">Member for 14 Months • +40kg Total</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">verified</span>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container p-space-lg rounded flex flex-col justify-between shadow-md">
+<div>
+<div class="flex items-center gap-1 text-primary-container mb-space-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic mb-space-md">
+            "The recovery amenities are unbeatable. Finishing heavy sprint intervals on the turf and going straight into the sub-50 degree cold plunge followed by the cedar sauna has transformed my central nervous system recovery."
+          </p>
+</div>
+<div class="pt-space-md border-t border-surface-container-highest flex items-center justify-between">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Pooja Sharma</p>
+<span class="font-caption text-caption text-primary">Member for 8 Months • -7% Body Fat</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">verified</span>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-container p-space-lg rounded flex flex-col justify-between shadow-md">
+<div>
+<div class="flex items-center gap-1 text-primary-container mb-space-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic mb-space-md">
+            "The atmosphere makes you lock in instantly. The low-lit industrial design, absence of loud selfie recording, and the sheer focus of everyone around you pushes you to hit personal records without hesitation."
+          </p>
+</div>
+<div class="pt-space-md border-t border-surface-container-highest flex items-center justify-between">
+<div>
+<p class="font-title-md text-title-md text-on-surface">Devendra Gill</p>
+<span class="font-caption text-caption text-primary">Annual Member • Marathon Finisher</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">verified</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 8: HARD FACILITY METRICS / FACTUAL SPECS -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1440px] mx-auto px-gutter md:px-margin">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<div class="p-space-lg rounded bg-surface-container shadow-sm flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-[32px] text-primary-container mb-space-xs">speed</span>
+<span class="font-headline-md text-headline-md text-on-surface font-display">100% Raw Steel</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Calibrated competition bumpers &amp; steel power racks.</p>
+</div>
+<div class="p-space-lg rounded bg-surface-container shadow-sm flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-[32px] text-primary-container mb-space-xs">verified_user</span>
+<span class="font-headline-md text-headline-md text-on-surface font-display">Certified Pros</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Every coach holds accredited international certifications.</p>
+</div>
+<div class="p-space-lg rounded bg-surface-container shadow-sm flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-[32px] text-primary-container mb-space-xs">event_available</span>
+<span class="font-headline-md text-headline-md text-on-surface font-display">Zero Contract Traps</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Honest freeze options and transparent monthly renewals.</p>
+</div>
+<div class="p-space-lg rounded bg-surface-container shadow-sm flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-[32px] text-primary-container mb-space-xs">hot_tub</span>
+<span class="font-headline-md text-headline-md text-on-surface font-display">Cryo &amp; Sauna</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Dedicated recovery suites for total physical restoration.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 9: HIGH-ENERGY CALL TO ACTION BANNER -->
+<section class="w-full relative overflow-hidden py-space-xl bg-surface-container">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/20 via-transparent to-tertiary-container/10"></div>
+<div class="relative z-10 max-w-[1440px] mx-auto px-gutter md:px-margin text-center">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Your Next Step</span>
+<h2 class="font-display text-display uppercase tracking-tight text-on-surface mt-2 max-w-4xl mx-auto">
+        STEP ONTO THE PLATFORM TODAY
+      </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mt-space-sm mb-space-lg">
+        Claim your one-day guest pass or activate your full membership instantly. Experience the standard of physical excellence.
+      </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-space-md">
+<a class="w-full sm:w-auto px-space-xl py-3.5 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider transition-all shadow-[0_0_24px_rgba(255,84,76,0.35)]" href="#join-now">
+          Claim 1-Day Guest Pass
+        </a>
+<a class="w-full sm:w-auto px-space-xl py-3.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md uppercase tracking-wider transition-colors" href="#membership">
+          View All Memberships
+        </a>
+</div>
+</div>
+</section>
+<!-- SECTION 10: QUICK CONTACT & LOCATION PREVIEW -->
+<section class="w-full max-w-[1440px] mx-auto px-gutter md:px-margin py-space-xl" id="contact-tour">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<!-- Contact & Hours Details -->
+<div class="lg:col-span-5 space-y-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Direct Access</span>
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface mt-1">VISIT THE FACILITY</h2>
+</div>
+<div class="space-y-space-sm text-body-md text-on-surface-variant">
+<div class="flex items-start gap-space-sm p-space-md rounded bg-surface-container shadow-sm">
+<span class="material-symbols-outlined text-primary text-[24px] mt-0.5">location_on</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Aura Flagship Athletic Center</p>
+<p>482 Performance Blvd, Suite 100, Athletic District</p>
+<span class="font-caption text-caption text-outline">Complimentary underground athlete parking</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-space-md rounded bg-surface-container shadow-sm">
+<span class="material-symbols-outlined text-primary text-[24px] mt-0.5">schedule</span>
+<div class="w-full">
+<p class="font-title-md text-title-md text-on-surface">Facility Operating Hours</p>
+<div class="flex justify-between mt-1 text-caption text-on-surface-variant">
+<span>Monday – Saturday</span>
+<span class="text-on-surface font-semibold">05:00 AM – 11:00 PM</span>
+</div>
+<div class="flex justify-between text-caption text-on-surface-variant">
+<span>Sunday</span>
+<span class="text-on-surface font-semibold">06:00 AM – 08:00 PM</span>
+</div>
+<div class="flex justify-between text-caption text-primary">
+<span>Keycard Biometric Access</span>
+<span class="font-semibold">24/7 / 365</span>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-space-md rounded bg-surface-container shadow-sm">
+<span class="material-symbols-outlined text-primary text-[24px] mt-0.5">call</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Direct Concierge Line</p>
+<p class="text-primary font-semibold">+91 (080) 4122-AURA</p>
+<p class="font-caption text-caption text-outline">concierge@auragym.com</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Map Pipeline Container -->
+<div class="lg:col-span-7">
+<div class="relative w-full h-[400px] rounded overflow-hidden shadow-2xl bg-surface-container">
+<div class="w-full h-full bg-cover bg-center" data-location="Aura Gym Athletic District Metropolis" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCILz5EoU86BpMYme3p3rys50SsiZKDgecgSUPwCfwvXad0iVtaEJ0rEbsfwziEzrwroz5q4v1Yikw9GuUyEjZ2RuWl9ANycl5-ylgd_yfh4VMpsvJFu4p9X4WqKIx9Oil9DnPRjgTel69_8y6yaEqAJUXhkLCLxaMWXqJcjqN43G2Pm7nWQCBbfgTEWsiaGMLZJkpX7PDqOdu7gvx2grm-APJk2Wuo84Dgp56ekuVU')"></div>
+<div class="absolute bottom-4 left-4 p-space-sm rounded bg-surface-container-highest/90 backdrop-blur-md flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">near_me</span>
+<span class="font-caption text-caption text-on-surface">Metropolis Athletic District • GPS Active</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-surface-container-highest"><div class="w-full px-gutter md:px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl mb-space-xl"><div class="lg:col-span-2 space-y-space-md"><div class="flex items-center gap-space-md"><img alt="Aura Gym Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCQOJX4ZMk1oWwOJh6CNx5xN-5TKX5qWs6_6LmFDKgRqhcfua9XRWis9Ggm-0b-3DdrcnElx-ndau-1HSJnfDOzxKTJnkckyuBshdf4tz8_eu289lGWz5CyDFMhYgwWDlqMkIxC8nLXfIMPfhV1HD-xjUVCSy7MrRyPRClDwzkU8sKhrbrfTroU310OGKP0Cs6bYiqC-Vmjpq8IVCnJfP9Lwuf-gRPqNaHl3s2rtdfDKg"/><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">AURA GYM</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Architectural fitness spaces engineered for athletic performance and recovery. Redefining physical conditioning through precision equipment, elite coaches, and tailored programming.</p><div class="flex items-center gap-space-md pt-space-xs"><a class="w-10 h-10 rounded flex items-center justify-center bg-surface-container-low border border-surface-container-highest text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">public</span></a><a class="w-10 h-10 rounded flex items-center justify-center bg-surface-container-low border border-surface-container-highest text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">smart_display</span></a><a class="w-10 h-10 rounded flex items-center justify-center bg-surface-container-low border border-surface-container-highest text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">podcasts</span></a></div></div><div class="space-y-space-md"><h4 class="font-label-md text-label-md uppercase tracking-wider text-on-surface">Location &amp; Hours</h4><div class="space-y-space-xs text-on-surface-variant font-body-md text-body-md"><p class="text-on-surface font-title-md text-title-md">Flagship Facility</p><p>482 Performance Blvd, Suite 100</p><p>Metropolis Athletic District</p></div><div class="space-y-space-xs text-on-surface-variant font-body-md text-body-md pt-space-xs"><p><span class="text-on-surface">Mon – Fri:</span> 05:00 – 23:00</p><p><span class="text-on-surface">Sat – Sun:</span> 06:00 – 21:00</p><p><span class="text-on-surface">Recovery Hub:</span> 24/7 Access</p></div></div><div class="space-y-space-md"><h4 class="font-label-md text-label-md uppercase tracking-wider text-on-surface">Quick Navigation</h4><ul class="space-y-space-xs font-body-md text-body-md"><li data-active-classes="text-primary"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About Philosophy</a></li><li data-active-classes="text-primary"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="services" href="#">Disciplines &amp; Lab</a></li><li data-active-classes="text-primary"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="membership-plans" href="#">Tiers &amp; Passes</a></li><li data-active-classes="text-primary"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="trainers" href="#">Master Coaches</a></li><li data-active-classes="text-primary"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="faq" href="#">Member Guidance</a></li><li data-active-classes="text-primary"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Facility Tour</a></li></ul></div><div class="space-y-space-md"><h4 class="font-label-md text-label-md uppercase tracking-wider text-on-surface">Field Dispatches</h4><p class="font-body-md text-body-md text-on-surface-variant">Receive seasonal curriculum updates, biometric protocols, and facility events.</p><form class="space-y-space-xs" onsubmit="return false;"><div class="flex items-center"><input class="w-full bg-surface-container-low border border-surface-container-highest rounded-l px-space-md py-space-xs text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:border-primary-container" placeholder="Enter athlete email" type="email"/><button class="bg-primary-container hover:bg-tertiary-container text-on-primary-container px-space-md py-space-xs rounded-r font-label-md text-label-md uppercase transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div><span class="font-caption text-caption text-on-surface-variant block">Zero spam. High-signal fitness conditioning only.</span></form></div></div><div class="pt-space-lg border-t border-surface-container-highest flex flex-col sm:flex-row items-center justify-between gap-space-md font-caption text-caption text-on-surface-variant"><p>© 2025 Aura Gym Holdings LLC. All rights reserved.</p><div class="flex items-center gap-space-lg"><span>Terms of Membership</span><span>Facility Safety Code</span><span>Privacy Policy</span></div></div></div></footer></body></html>
