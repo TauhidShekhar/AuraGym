@@ -42,6 +42,7 @@ export default {
         },
       },
       fontFamily: {
+        hero: ['Barlow Condensed', 'Manrope', 'sans-serif'],
         display: ['Manrope', 'sans-serif'],
         sans: ['Inter', 'sans-serif'],
       },

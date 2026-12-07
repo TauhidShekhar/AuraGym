@@ -1,12 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { m } from 'framer-motion';
 import {
   Activity,
   ArrowRight,
-  CalendarClock,
   CheckCircle2,
-  Clock,
   CreditCard,
   Dumbbell,
   Flame,
@@ -24,7 +21,6 @@ import {
   UserCheck,
   Users,
   Youtube,
-  Zap,
 } from 'lucide-react';
 import PublicLayout from '../../layouts/PublicLayout';
 import SeoHead from '../../components/layout/SeoHead';
@@ -41,9 +37,9 @@ import Skeleton from '../../components/common/Skeleton';
 import ErrorState from '../../components/common/ErrorState';
 import EmptyState from '../../components/common/EmptyState';
 import PricingCard from '../../components/membership/PricingCard';
+import HeroSection from '../../components/home/HeroSection';
 import {
   AnimatedCounter,
-  KineticScrollIndicator,
   OrbitalAccent,
   ParallaxLayer,
   ScrollReveal,
@@ -51,7 +47,7 @@ import {
   StaggerItem,
   Tilt3DCard,
 } from '../../components/motion/MotionPrimitives';
-import { facilityInteriorImg, heroGymImg, strengthZoneImg } from '../../assets/images';
+import { facilityInteriorImg, strengthZoneImg } from '../../assets/images';
 import { TRAINING_PROGRAMS } from '../../data/publicData';
 import { publicService } from '../../services/publicService';
 import { useAsyncData } from '../../hooks/useAsyncData';
@@ -119,9 +115,6 @@ export default function HomePage() {
     ? settings.trainingPrograms
     : TRAINING_PROGRAMS;
   const vis = settings.sectionVisibility || {};
-  const heroImage = getOptimizedImageUrl(
-    settings.heroImages?.[0] || '/images/website/aura-gym-luxury-strength-studio-interior.webp' || heroGymImg
-  );
   const aboutShowcaseImage = getOptimizedImageUrl(
     settings.aboutImages?.[0] || '/images/website/aura-gym-free-weights-dumbbell-zone.webp' || facilityInteriorImg
   );
@@ -159,153 +152,15 @@ export default function HomePage() {
         path="/"
       />
 
-      {/* SECTION 1 — CINEMATIC HERO */}
-      <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-surface-lowest border-b border-border-subtle">
-        <ParallaxLayer speed={0.14} maxOffset={52} className="absolute inset-0">
-          <img
-            src={heroImage}
-            alt="Aura Gym dark luxury strength floor with power racks and calibrated weights"
-            className="h-full w-full object-cover object-center opacity-50"
-          />
-        </ParallaxLayer>
-
-        <div className="pointer-events-none absolute inset-0 bg-grid-architectural opacity-60" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas via-canvas/85 to-canvas/55" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas via-transparent to-canvas/45" />
-        <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-accent/15 blur-[130px]" />
-
-        <Container className="relative z-10 py-14 md:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Hero Left Copy */}
-            <div className="lg:col-span-7 text-left">
-              <m.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Badge variant="accent" dot nowrap={false} className="mb-5">
-                  {usingFallback
-                    ? 'Strength • Conditioning • Preview Content'
-                    : settings.heroBadgeText || 'Strength • Conditioning • Digital Member Portal'}
-                </Badge>
-              </m.div>
-
-              <m.h1
-                initial={{ opacity: 0, y: 22 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display text-3xl xs:text-display-sm sm:text-5xl md:text-display-xl font-extrabold uppercase text-text-primary tracking-tight break-words"
-              >
-                {settings.heroTitle || 'BUILD YOUR STRONGER SELF.'}
-              </m.h1>
-
-              <m.p
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-5 max-w-2xl text-body-lg md:text-xl text-text-secondary leading-relaxed"
-              >
-                {settings.heroSubtitle ||
-                  'Train with purpose. Build strength. Improve endurance. Become the strongest version of yourself at Aura Gym.'}
-              </m.p>
-
-              <m.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-8 flex flex-col xs:flex-row flex-wrap items-stretch xs:items-center gap-3.5"
-              >
-                <Link to={settings.ctaLink || '/plans'} className="w-full xs:w-auto">
-                  <Button variant="primary" size="lg" fullWidth rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    {settings.ctaText || 'Join Aura Gym'}
-                  </Button>
-                </Link>
-                <Link to={settings.secondaryCtaLink || '/services'} className="w-full xs:w-auto">
-                  <Button variant="secondary" size="lg" fullWidth>
-                    {settings.secondaryCtaText || 'Explore Our Facility'}
-                  </Button>
-                </Link>
-              </m.div>
-            </div>
-
-            {/* Hero Right 3D Floating Telemetry Stack */}
-            <div className="lg:col-span-5">
-              <m.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-4 perspective-1200"
-              >
-                <Tilt3DCard maxTilt={5} scale={1.015} className="rounded-xl">
-                  <Card variant="glass" padding="md" className="border-white/10">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="text-label-sm uppercase tracking-widest text-accent font-bold">
-                          Live Membership Access
-                        </span>
-                        <h2 className="mt-1 font-display text-headline-sm text-text-primary">
-                          {plans.length > 0
-                            ? `${plans.length} Transparent Plans Ready`
-                            : 'Online Membership Portal'}
-                        </h2>
-                      </div>
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 border border-accent/35 text-accent">
-                        <Zap className="h-5 w-5" />
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-body-md text-text-secondary">
-                      {lowestMonthlyRate
-                        ? `Starting from ${formatCurrencyINR(lowestMonthlyRate)}/mo equivalent on calendar-month plans.`
-                        : 'Monthly, Half-Yearly, and Yearly tiers with server-verified Razorpay activation.'}
-                    </p>
-                    <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-caption">
-                      <span className="inline-flex items-center gap-1.5 text-status-success font-semibold">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Razorpay Instant Verification
-                      </span>
-                      <span className="text-text-muted">Asia/Kolkata Timezone</span>
-                    </div>
-                  </Card>
-                </Tilt3DCard>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
-                  <Tilt3DCard maxTilt={4} className="rounded-xl">
-                    <Card variant="glass" padding="sm" className="h-full border-white/10">
-                      <div className="flex items-center gap-2.5 text-accent text-label-sm uppercase tracking-wider font-bold">
-                        <Clock className="h-4 w-4 shrink-0" />
-                        <span>Training Hours</span>
-                      </div>
-                      <div className="mt-2 space-y-1 text-caption text-text-secondary">
-                        {settings.openingHoursList.slice(0, 2).map((item) => (
-                          <p key={item.days} className="tabular-nums">
-                            <span className="text-text-primary font-medium">{item.days}:</span> {item.time}
-                          </p>
-                        ))}
-                      </div>
-                    </Card>
-                  </Tilt3DCard>
-
-                  <Tilt3DCard maxTilt={4} className="rounded-xl">
-                    <Card variant="glass" padding="sm" className="h-full border-white/10">
-                      <div className="flex items-center gap-2.5 text-accent text-label-sm uppercase tracking-wider font-bold">
-                        <CalendarClock className="h-4 w-4 shrink-0" />
-                        <span>Smart Renewals</span>
-                      </div>
-                      <p className="mt-2 text-caption text-text-secondary leading-relaxed">
-                        Renewing before expiry queues your next term without losing remaining days.
-                      </p>
-                    </Card>
-                  </Tilt3DCard>
-                </div>
-              </m.div>
-            </div>
-          </div>
-
-          <div className="mt-10 hidden sm:flex justify-center">
-            <KineticScrollIndicator targetId="#gym-stats" />
-          </div>
-        </Container>
-      </section>
+      {/* SECTION 1 — CINEMATIC 3D GYM HERO */}
+      <HeroSection
+        settings={settings}
+        plans={plans}
+        trainers={trainers}
+        programs={programsList}
+        galleryCount={galleryImages.length}
+        lowestMonthlyRate={lowestMonthlyRate}
+      />
 
       {/* SECTION 2 — VERIFIED GYM STATISTICS */}
       {vis.showStats !== false && (
